@@ -31,8 +31,12 @@ body{font-family:Arial,sans-serif;background:#f0f7f0;min-height:100vh;width:100%
 .logo-ph{font-size:9px;color:rgba(26,31,2,0.65);text-align:center;line-height:1.5;padding:6px}
 .header-center{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 14px;gap:2px}
 .header-label{font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(26,31,2,0.55);text-transform:uppercase}
-.house-name{font-size:18px;font-weight:700;color:var(--g5);border:none;background:transparent;outline:none;width:100%;padding:0;letter-spacing:.5px}
-.house-name::placeholder{color:rgba(26,31,2,0.4);font-weight:400}
+.house-fields{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700;color:var(--g5)}
+.house-in{height:34px;padding:0;border:1.5px solid rgba(26,31,2,.28);border-radius:7px;background:rgba(255,255,255,.4);color:var(--g5);font:inherit;text-align:center;outline:none;-webkit-appearance:none;appearance:none}
+.house-in:focus{border-color:var(--g5);background:rgba(255,255,255,.75)}
+.house-in::placeholder{color:rgba(26,31,2,.32);font-weight:400}
+#houseBlock{width:34px;text-transform:uppercase}
+#houseNum{width:42px}
 .header-right{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px;background:rgba(0,0,0,0.10);border-left:1.5px solid rgba(0,0,0,0.15);gap:2px;min-width:70px}
 .header-right-label{font-size:8px;color:rgba(26,31,2,0.5);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
 .header-right-val{font-size:16px;font-weight:700;color:var(--g5)}
@@ -80,6 +84,10 @@ body{font-family:Arial,sans-serif;background:#f0f7f0;min-height:100vh;width:100%
 .btn-cancel{background:#fff;color:#666;border:1px solid #ccc}
 .btn-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
 .mscroll{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:7px;max-height:340px}
+#bodegaList{height:340px;max-height:50vh;flex:0 1 auto}
+#bodegaList .bitem{flex-shrink:0}
+#bodegaSearch{font-size:16px;height:42px}
+.bcount{font-size:11px;color:#777;margin-top:5px}
 .bitem{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--g2);border-radius:8px;background:var(--g1)}
 .bitem-name{flex:1;font-size:14px;color:var(--g5);font-weight:600}
 .bitem-meta{font-size:11px;color:var(--g5);white-space:nowrap}
@@ -114,6 +122,16 @@ body{font-family:Arial,sans-serif;background:#f0f7f0;min-height:100vh;width:100%
 input[type=file]{display:none}
 body{overflow-x:hidden}
 .csel{flex:1;min-width:0;font-size:16px;padding:8px 10px;border:1px solid var(--g2);border-radius:8px;background:#fff;color:#333;outline:none;height:42px;cursor:pointer}
+button.csel{font-family:inherit;text-align:left;padding-right:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center}
+button.csel.empty{color:#777}
+.dup-warn{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:9px 12px;border:1px solid #f0c36d;border-radius:8px;background:#fff6e0;color:#5f4300;font-size:13px;line-height:1.4}
+.dup-warn span{flex:1}
+#pickMod .mbox{height:80vh;max-height:620px}
+#pickList{max-height:none;min-height:0}
+#pickSearch{font-size:16px;height:42px;flex-shrink:0}
+.pitem{flex-shrink:0;min-height:44px;padding:9px 12px;border:1px solid var(--g2);border-radius:8px;background:var(--g1);color:var(--g5);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pitem.on{border-color:var(--g4);background:var(--g3);font-weight:700}
+.pitem.clear{background:#fff;color:#666}
 @media(max-width:400px){
   .fab-item{min-width:42px;padding:4px 2px}
   .fab-icon{width:38px;height:38px;font-size:16px}
@@ -141,7 +159,12 @@ body{overflow-x:hidden}
       </div>
       <div class="header-center">
         <span class="header-label">Centro de carga</span>
-        <input type="text" class="house-name" id="houseName" placeholder="Nombre de la casa / proyecto">
+        <div class="house-fields">
+          <span>Casa</span>
+          <input type="text" class="house-in" id="houseBlock" placeholder="L" aria-label="Letra de la casa" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+          <span id="houseDash" class="hidden">-</span>
+          <input type="text" class="house-in" id="houseNum" placeholder="04" aria-label="Número de la casa" inputmode="numeric" autocomplete="off">
+        </div>
       </div>
       <div class="header-right">
         <span class="header-right-label">Espacios</span>
@@ -153,13 +176,17 @@ body{overflow-x:hidden}
         </select>
       </div>
     </div>
+    <div class="dup-warn hidden" id="dupWarn" role="status">
+      <span id="dupText"></span>
+      <button class="xbtn xedit" onclick="loadLabel(dupId)">Abrir</button>
+    </div>
     <div class="empty-hint hidden" id="emptyHint">
       <div class="eh-arrows">
         <div class="eh-slot eh-slot-logo"></div>
         <div class="eh-slot eh-slot-name"><span class="eh-arrow" id="ehArrowName">&#8593;</span></div>
         <div class="eh-slot eh-slot-size"><span class="eh-arrow" id="ehArrowSize">&#8593;</span></div>
       </div>
-      <div class="eh-text" id="ehText">Escribí el nombre de la casa y elegí la cantidad de espacios para comenzar</div>
+      <div class="eh-text" id="ehText">Escribí la letra y el número de la casa y elegí la cantidad de espacios</div>
     </div>
     <div class="circuits-viewport hidden" id="circuitsViewport">
       <div class="circuits-track" id="circuitsTrack">
@@ -237,11 +264,39 @@ body{overflow-x:hidden}
       <div class="bl-spinner"></div>
       <div class="bl-text">Obteniendo datos<span class="bl-dots"><span></span><span></span><span></span></span></div>
     </div>
+    <div class="hidden" id="bodegaFind">
+      <input type="search" class="minput" id="bodegaSearch" placeholder="Buscar casa: L04, L, 5-14..." aria-label="Buscar casa" autocomplete="off" autocorrect="off" spellcheck="false" oninput="renderBodega()">
+      <div class="bcount" id="bodegaCount"></div>
+    </div>
     <div class="mscroll hidden" id="bodegaList"></div>
     <div class="btn-row">
       <button class="cfg-link" onclick="openSetup()">&#9881; Configuración</button>
       <button class="mbtn btn-cancel" onclick="closeMod('bodegaMod')">Cerrar</button>
     </div>
+  </div>
+</div>
+
+<!-- Delete with admin password -->
+<div class="overlay hidden" id="delMod">
+  <div class="mbox">
+    <h3>Eliminar etiqueta</h3>
+    <p id="delText"></p>
+    <input type="password" class="minput" id="delKey" style="font-size:16px;height:42px" placeholder="Clave de administrador" aria-label="Clave de administrador" autocomplete="off">
+    <p id="delErr" role="alert" style="color:#c00;min-height:21px"></p>
+    <div class="btn-row">
+      <button class="mbtn btn-cancel" onclick="closeMod('delMod')">Cancelar</button>
+      <button class="mbtn" id="delBtn" style="background:#ffe0e0;color:#c00;border:none" onclick="confirmDelete()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Circuit picker -->
+<div class="overlay hidden" id="pickMod">
+  <div class="mbox">
+    <h3 id="pickTitle"></h3>
+    <input type="search" class="minput" id="pickSearch" placeholder="Buscar: cocina 240, azotea..." aria-label="Buscar circuito" autocomplete="off" autocorrect="off" spellcheck="false" oninput="renderPicker()">
+    <div class="mscroll" id="pickList"></div>
+    <div class="btn-row"><button class="mbtn btn-cancel" onclick="closeMod('pickMod')">Cerrar</button></div>
   </div>
 </div>
 
@@ -290,6 +345,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
 /* ── Sync indicator ─────────────────────────────────────────── */
 function dot(s){
+  if(s==='ok'&&hasPending()&&!flushing)s='err';
   var d=document.getElementById('syncDot');
   d.className='sync-dot'+(s?' '+s:'');
   d.title={ok:'Sincronizado con Google Sheets',err:'Error de conexión',busy:'Sincronizando...'}[s]||'Sin configurar';
@@ -302,9 +358,10 @@ function apiGet(params){
   var qs=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k]);}).join('&');
   return fetch(SCRIPT_URL+'?'+qs).then(function(r){return r.json();});
 }
-function apiPost(body){
+function apiPost(body,signal){
   return fetch(SCRIPT_URL,{
     method:'POST',
+    signal:signal||undefined,
     headers:{'Content-Type':'text/plain'},
     body:JSON.stringify(body)
   }).then(function(r){return r.json();});
@@ -313,15 +370,16 @@ function apiPost(body){
 /* ── Cloud load ─────────────────────────────────────────────── */
 function cloudLoad(){
   dot('busy');
+  loadPending();
   Promise.all([
     apiGet({action:'getAll'}),
     apiGet({action:'getCircuits'})
   ]).then(function(res){
-    if(res[0].ok) labels=res[0].data||[];
+    if(res[0].ok){reconcilePending(res[0].data||[]);labels=withPending(res[0].data||[]);updateDupWarn();}
     if(res[1].ok) opts=res[1].data||DEFAULT_OPTS;
-    reloadSels();
     dot('ok');
     toast('&#10003; Datos cargados desde Google Sheets');
+    flushPending();
   }).catch(function(){
     dot('err');
     toast('Error al conectar. Verifica la URL del script.');
@@ -334,20 +392,88 @@ function debouncedSave(fn){
   saveTimer=setTimeout(fn,400);
 }
 
-function cloudSaveLabel(label){
-  dot('busy');
-  apiPost({action:'saveLabel',label:label})
-  .then(function(r){
-    if(r.ok){dot('ok');}
-    else{dot('err');toast('Error al guardar en Sheets');}
-  }).catch(function(){dot('err');toast('Error de red al guardar');});
+/* Every edited label waits in `pending` (also kept on this device) until the
+   sheet confirms it, so a failed save is retried instead of lost. */
+var pending={},pendingKey='',reconciled=true,flushing=null,saveFailed=false;
+function hasPending(){return Object.keys(pending).length>0;}
+function loadPending(){
+  var k='pending:'+SCRIPT_URL;
+  if(k===pendingKey)return;
+  pendingKey=k;pending={};
+  try{pending=JSON.parse(lsGet(k)||'{}')||{};}catch(e){}
+  reconciled=!hasPending();
 }
-
-function cloudDeleteLabel(id){
+function storePending(){
+  var v=JSON.stringify(pending);
+  lsSet(pendingKey,v);
+  return lsGet(pendingKey)===v;
+}
+function withPending(list){
+  var out=list.map(function(l){return pending[l.id]?pending[l.id].label:l;});
+  Object.keys(pending).forEach(function(id){
+    if(!out.some(function(l){return l.id===id;}))out.push(pending[id].label);
+  });
+  return out;
+}
+function sameLabel(a,b){
+  function filled(l){var c=l.circuits||{};return Object.keys(c).filter(function(k){return c[k];}).sort().map(function(k){return k+'='+c[k];}).join('|');}
+  return a.name===b.name&&+a.size===+b.size&&filled(a)===filled(b);
+}
+/* Changes left from an earlier session: ask before replacing a newer edit made elsewhere. */
+function reconcilePending(list){
+  if(reconciled)return;
+  reconciled=true;
+  Object.keys(pending).forEach(function(id){
+    var p=pending[id],l=list.find(function(x){return x.id===id;});
+    if(!l||!(Date.parse(l.updatedAt)>p.at)||sameLabel(l,p.label))return;
+    if(!confirm(p.label.name+' tiene cambios sin enviar en este dispositivo, pero alguien la editó después.\n\nAceptar: guardar los de este dispositivo.\nCancelar: dejar los de la base de datos.'))delete pending[id];
+  });
+  storePending();
+}
+function postWithTimeout(body){
+  var c=window.AbortController?new AbortController():null;
+  var t=setTimeout(function(){if(c)c.abort();},45000);
+  return apiPost(body,c&&c.signal).then(function(r){clearTimeout(t);return r;},function(e){clearTimeout(t);throw e;});
+}
+function cloudSaveLabel(label){
+  pending[label.id]={label:label,at:Date.now()};
+  storePending();
+  flushPending();
+}
+/* Sends one label at a time, so an older save can never land after a newer one. */
+function flushPending(){
+  if(flushing)return flushing;
+  if(!hasPending())return Promise.resolve();
   dot('busy');
-  apiPost({action:'deleteLabel',id:id})
-  .then(function(r){dot(r.ok?'ok':'err');})
-  .catch(function(){dot('err');});
+  var tried={};
+  function next(){
+    var id=Object.keys(pending).find(function(k){return tried[k]!==pending[k];});
+    if(!id)return;
+    var p=pending[id];tried[id]=p;
+    return postWithTimeout({action:'saveLabel',label:p.label}).then(function(r){
+      if(r.ok&&pending[id]===p){delete pending[id];storePending();}
+      return next();
+    });
+  }
+  var start=reconciled?Promise.resolve():apiGet({action:'getAll'}).then(function(r){
+    if(!r.ok)throw new Error('getAll');
+    reconcilePending(r.data||[]);labels=withPending(r.data||[]);
+  });
+  flushing=start.then(next).catch(function(){}).then(function(){
+    flushing=null;
+    if(hasPending()){
+      dot('err');
+      if(!saveFailed)toast(lsGet(pendingKey)===JSON.stringify(pending)
+        ?'No se pudo guardar. El cambio queda en este dispositivo y se reintenta solo'
+        :'No se pudo guardar. No cierres la app: se está reintentando');
+      saveFailed=true;
+    }else{
+      dot('ok');
+      if(saveFailed)toast('&#10003; Cambios pendientes guardados');
+      saveFailed=false;
+    }
+  });
+  return flushing;
 }
 
 function cloudSaveCircuits(){
@@ -398,19 +524,89 @@ function init(){
   logoData=defaultLogoData;
   applyLogo();
   showEmptyState();
-  document.getElementById('houseName').addEventListener('input',function(){
-    if(gridRevealed&&!this.value.trim()){
-      this.value=lastValidName;
-      return;
-    }
-    if(this.value.trim())lastValidName=this.value;
-    checkReveal();markDirtyAndSave();
+  var hb=document.getElementById('houseBlock'),hn=document.getElementById('houseNum');
+  hb.addEventListener('input',onHouseBlockInput);
+  hn.addEventListener('input',onHouseNumInput);
+  [hb,hn].forEach(function(el){
+    el.addEventListener('focus',function(){el.select();});
+    el.addEventListener('blur',commitHouse);
+    el.addEventListener('keydown',function(e){if(e.key==='Enter')el.blur();});
   });
-  document.getElementById('houseName').addEventListener('blur',function(){
-    if(gridRevealed&&!this.value.trim())this.value=lastValidName;
-  });
-  setInterval(function(){if(labelDirty)saveLabel();},20000);
+  setInterval(function(){if(labelDirty)saveLabel();else flushPending();},20000);
+  window.addEventListener('online',flushPending);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)saveIfDirty();});
+  window.addEventListener('pagehide',saveIfDirty);
   cloudLoad();
+}
+
+/* ── House name: always "Casa" + block + 2 digits ───────────── */
+/* Block is a letter (Casa L04) or a digit, which needs a dash (Casa 5-14). */
+var houseBlock='',houseNum='',legacyName='';
+function houseLabel(b,n){return 'Casa '+b+(/\d/.test(b)?'-':'')+n;}
+function parseHouse(name){
+  var m=/^\s*(?:ca[sd]a)?\s*([a-z0-9])([\s-]*)(\d{1,2})\s*$/i.exec(name||'');
+  if(!m||!+m[3]||(/\d/.test(m[1])&&!m[2]))return null;
+  return {b:m[1].toUpperCase(),n:('0'+m[3]).slice(-2)};
+}
+function normName(name){var p=parseHouse(name);return p?houseLabel(p.b,p.n):(name||'').trim();}
+function setHouse(name){
+  var p=parseHouse(name);
+  houseBlock=p?p.b:'';houseNum=p?p.n:'';legacyName=p?'':(name||'').trim();
+  document.getElementById('houseBlock').value=houseBlock;
+  document.getElementById('houseNum').value=houseNum;
+  updateHouseDash();
+  updateDupWarn();
+}
+var dupId=null;
+function updateDupWarn(){
+  var name=houseBlock?houseLabel(houseBlock,houseNum):'';
+  function count(l){var c=l.circuits||{};return Object.keys(c).filter(function(k){return c[k];}).length;}
+  var same=name?labels.filter(function(l){return l.id!==curId&&normName(l.name)===name;}):[];
+  same.sort(function(a,b){return count(b)-count(a);});
+  dupId=same.length?same[0].id:null;
+  if(dupId)document.getElementById('dupText').textContent='Ya hay otra '+name+' guardada: '+same[0].size+' espacios, '+count(same[0])+' circuitos llenos.';
+  document.getElementById('dupWarn').classList.toggle('hidden',!dupId);
+}
+function updateHouseDash(){
+  document.getElementById('houseDash').classList.toggle('hidden',!/\d/.test(document.getElementById('houseBlock').value));
+}
+function onHouseBlockInput(){
+  var el=document.getElementById('houseBlock');
+  var full=!gridRevealed&&parseHouse(el.value); /* pasted whole, e.g. "L04" */
+  if(full){el.value=full.b;document.getElementById('houseNum').value=full.n;syncHouse();return;}
+  var v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(v.length>1)v=v.charAt(0)===houseBlock?v.charAt(1):v.charAt(0);
+  if(!v&&gridRevealed&&houseBlock){el.value=houseBlock;el.select();return;}
+  if(el.value!==v)el.value=v;
+  syncHouse();
+  if(v)document.getElementById('houseNum').focus();
+}
+function onHouseNumInput(){
+  var el=document.getElementById('houseNum');
+  var v=el.value.replace(/\D/g,'').slice(0,2);
+  if(!v&&gridRevealed&&houseNum){el.value=houseNum;el.select();return;}
+  if(el.value!==v)el.value=v;
+  syncHouse();
+}
+/* Takes the fields as the name only when both are complete. */
+function syncHouse(){
+  var b=document.getElementById('houseBlock').value,n=document.getElementById('houseNum').value;
+  updateHouseDash();
+  if(b&&n.length===2&&+n){
+    if(b!==houseBlock||n!==houseNum){houseBlock=b;houseNum=n;legacyName='';markDirtyAndSave();}
+  }else if(!gridRevealed){houseBlock='';houseNum='';}
+  updateDupWarn();
+  checkReveal();
+}
+/* On leaving a field: 4 -> 04, and an incomplete edit goes back to the last valid name. */
+function commitHouse(){
+  var hb=document.getElementById('houseBlock'),hn=document.getElementById('houseNum');
+  if(hn.value)hn.value=+hn.value?('0'+hn.value).slice(-2):'';
+  if(gridRevealed&&houseBlock){
+    if(!hb.value)hb.value=houseBlock;
+    if(!hn.value)hn.value=houseNum;
+  }
+  syncHouse();
 }
 
 /* ── Grid ───────────────────────────────────────────────────── */
@@ -424,9 +620,9 @@ function buildGrid(n){
     var idx=isRight?rightIdx++:leftIdx++;
     row.style.animationDelay=(idx*35)+'ms';
     var num=document.createElement('div');num.className='cnum';num.textContent=i;
-    var sel=document.createElement('select');sel.className='csel';sel.id='c'+i;
+    var sel=document.createElement('button');sel.type='button';sel.id='c'+i;
     fillSel(sel,'');
-    sel.addEventListener('change',markDirtyAndSave);
+    sel.addEventListener('click',function(){openPicker(this.id);});
     row.appendChild(num);row.appendChild(sel);
     (isRight?R:L).appendChild(row);
   }
@@ -461,16 +657,51 @@ function toggleCircPage(){setCircPage(circPage===0?1:0);}
     }
   },{passive:true});
 })();
+/* Keeps the text even when it is no longer in the circuit list. */
 function fillSel(sel,cur){
-  sel.innerHTML='<option value="">-- Seleccionar --</option>';
-  opts.forEach(function(o){
-    var op=document.createElement('option');op.value=o;op.textContent=o;
-    if(o===cur)op.selected=true;
-    sel.appendChild(op);
-  });
-  if(cur)sel.value=cur;
+  sel.value=cur||'';
+  sel.textContent=cur||'-- Seleccionar --';
+  sel.className='csel'+(cur?'':' empty');
+  sel.setAttribute('aria-label','Circuito '+sel.id.slice(1)+': '+(cur||'vacío'));
 }
-function reloadSels(){for(var i=1;i<=sz;i++){var s=document.getElementById('c'+i);if(s)fillSel(s,s.value);}}
+
+/* ── Circuit picker ─────────────────────────────────────────── */
+var pickFor=null,pickUse={};
+function plain(t){return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function openPicker(id){
+  pickFor=id;pickUse={};
+  labels.forEach(function(l){var c=l.circuits||{};Object.keys(c).forEach(function(k){if(c[k])pickUse[c[k]]=(pickUse[c[k]]||0)+1;});});
+  document.getElementById('pickTitle').textContent='Circuito '+id.slice(1);
+  document.getElementById('pickSearch').value='';
+  renderPicker();
+  openMod('pickMod');
+  document.getElementById('pickList').scrollTop=0;
+}
+function renderPicker(){
+  var list=document.getElementById('pickList'),cur=document.getElementById(pickFor).value;
+  var words=plain(document.getElementById('pickSearch').value).split(/\s+/).filter(Boolean);
+  list.innerHTML='';
+  function add(text,value,cls){
+    var b=document.createElement('button');b.type='button';b.className='pitem'+cls;b.textContent=text;
+    b.addEventListener('click',function(){pickCircuit(value);});
+    list.appendChild(b);
+  }
+  if(cur&&!words.length)add('Dejar vacío','',' clear');
+  var found=opts.filter(function(o){var t=plain(o);return words.every(function(w){return t.indexOf(w)>=0;});})
+    .sort(function(a,b){return (pickUse[b]||0)-(pickUse[a]||0)||a.localeCompare(b,'es',{numeric:true});});
+  found.forEach(function(o){add(o,o,o===cur?' on':'');});
+  if(!found.length){
+    var p=document.createElement('p');p.style.cssText='text-align:center;padding:24px;color:#777';
+    p.textContent='No está en la lista. Agregalo desde el botón Circuitos.';list.appendChild(p);
+  }
+}
+function pickCircuit(v){
+  var b=document.getElementById(pickFor);
+  closeMod('pickMod');
+  if(!b||b.value===v)return;
+  fillSel(b,v);
+  markDirtyAndSave();
+}
 
 /* ── Size / progressive reveal ──────────────────────────────── */
 function showEmptyState(){
@@ -480,20 +711,25 @@ function showEmptyState(){
   document.getElementById('emptyHint').classList.remove('hidden');
   updateEmptyHint();
 }
+var hintMsg='';
 function updateEmptyHint(){
-  var name=document.getElementById('houseName').value.trim();
-  var hasSize=!!sz;
-  document.getElementById('ehArrowName').classList.toggle('satisfied',!!name);
+  var b=document.getElementById('houseBlock').value,n=document.getElementById('houseNum').value;
+  var hasName=!!(houseBlock&&houseNum),hasSize=!!sz;
+  document.getElementById('ehArrowName').classList.toggle('satisfied',hasName);
   document.getElementById('ehArrowSize').classList.toggle('satisfied',hasSize);
-  var msg=!name&&!hasSize?'Escribí el nombre de la casa y elegí la cantidad de espacios para comenzar'
-    :!name?'Escribí el nombre de la casa para comenzar'
-    :!hasSize?'Elegí la cantidad de espacios para comenzar'
-    :'';
+  var parts=[];
+  if(!b&&!n)parts.push('escribí la letra y el número de la casa');
+  else if(!b)parts.push('escribí la letra de la casa');
+  else if(!n)parts.push('escribí el número de la casa');
+  else if(!hasName)parts.push('completá el número con 2 dígitos (ej: 04)');
+  if(!hasSize)parts.push('elegí la cantidad de espacios');
+  var msg=parts.join(' y ');
+  msg=msg.charAt(0).toUpperCase()+msg.slice(1);
+  if(msg===hintMsg||!msg)return;
+  hintMsg=msg;
   var txt=document.getElementById('ehText');
-  if(txt.textContent!==msg){
-    txt.style.opacity='0';
-    setTimeout(function(){txt.textContent=msg;txt.style.opacity='1';},180);
-  }
+  txt.style.opacity='0';
+  setTimeout(function(){txt.textContent=hintMsg;txt.style.opacity='1';},180);
 }
 function revealGrid(){
   if(gridRevealed)return;
@@ -504,14 +740,11 @@ function revealGrid(){
   lockNameAndSize();
   buildGrid(sz);
 }
-var lastValidName='';
 function lockNameAndSize(){
-  lastValidName=document.getElementById('houseName').value.trim();
   var ph=document.getElementById('sizeSelect').querySelector('option[value=""]');
   if(ph)ph.remove();
 }
 function unlockNameAndSize(){
-  lastValidName='';
   var sel=document.getElementById('sizeSelect');
   if(!sel.querySelector('option[value=""]')){
     var opt=document.createElement('option');opt.value='';opt.textContent='--';
@@ -521,24 +754,36 @@ function unlockNameAndSize(){
 function checkReveal(){
   if(gridRevealed)return;
   updateEmptyHint();
-  var name=document.getElementById('houseName').value.trim();
-  if(name&&sz)revealGrid();
+  if(houseBlock&&houseNum&&sz)revealGrid();
 }
 function onSizeSelectChange(v){
+  commitHouse();
   var n=parseInt(v,10);
   if(!n){sz=null;checkReveal();return;}
+  if(!gridRevealed){sz=n;checkReveal();return;}
+  var kept=getData().circuits;
+  var lost=Object.keys(kept).filter(function(k){return +k>n&&kept[k];});
+  if(lost.length&&!confirm('Al bajar a '+n+' espacios se borran los circuitos '+lost.join(', ')+'. ¿Continuar?')){
+    document.getElementById('sizeSelect').value=String(sz);
+    return;
+  }
   sz=n;
-  if(gridRevealed){buildGrid(sz);markDirtyAndSave();}
-  else checkReveal();
+  buildGrid(sz);
+  for(var i=1;i<=sz;i++)if(kept[i])fillSel(document.getElementById('c'+i),kept[i]);
+  markDirtyAndSave();
 }
 
 /* ── Modals ─────────────────────────────────────────────────── */
 function openMod(id){document.getElementById(id).classList.remove('hidden');}
 function closeMod(id){document.getElementById(id).classList.add('hidden');}
 
+/* The company logo is already in this file, so labels only store a different one. */
+function packLogo(l){return l===DEFAULT_LOGO_DATA?'':(l||'none');}
+function unpackLogo(l){return l==='none'?'':(l||DEFAULT_LOGO_DATA);}
+
 /* ── Label data ─────────────────────────────────────────────── */
 function getData(){
-  var d={id:curId||Date.now()+'',name:document.getElementById('houseName').value||'Sin nombre',
+  var d={id:curId||Date.now()+'',name:houseBlock?houseLabel(houseBlock,houseNum):(legacyName||'Sin nombre'),
     size:sz,logo:logoData,circuits:{}};
   for(var i=1;i<=sz;i++){var s=document.getElementById('c'+i);if(s)d.circuits[i]=s.value;}
   return d;
@@ -546,8 +791,8 @@ function getData(){
 function loadData(d){
   curId=d.id;sz=d.size||24;
   document.getElementById('sizeSelect').value=String(sz);
-  document.getElementById('houseName').value=d.name||'';
-  logoData=d.logo||'';applyLogo();
+  setHouse(d.name);
+  logoData=unpackLogo(d.logo);applyLogo();
   gridRevealed=true;
   document.getElementById('emptyHint').classList.add('hidden');
   document.getElementById('circuitsViewport').classList.remove('hidden');
@@ -563,7 +808,7 @@ function clearAll(){
   curId=null;logoData=defaultLogoData;sz=null;
   labelDirty=false;clearTimeout(labelSaveTimer);
   unlockNameAndSize();
-  document.getElementById('houseName').value='';
+  setHouse('');
   document.getElementById('sizeSelect').value='';
   applyLogo();
   showEmptyState();
@@ -586,44 +831,73 @@ function saveLabel(){
   clearTimeout(labelSaveTimer);
   labelDirty=false;
   var d=getData();
+  d.logo=packLogo(d.logo);
   var idx=labels.findIndex(function(l){return l.id===d.id;});
   if(idx>=0)labels[idx]=d;else labels.push(d);
   curId=d.id;
   cloudSaveLabel(d);
 }
-function newLabel(){
+function saveIfDirty(){
+  commitHouse();
   if(gridRevealed&&labelDirty)saveLabel();
+}
+function newLabel(){
+  saveIfDirty();
   clearAll();
 }
 
 function openBodega(){
-  document.getElementById('bodegaLoading').classList.remove('hidden');
-  document.getElementById('bodegaList').classList.add('hidden');
+  saveIfDirty();
+  document.getElementById('bodegaSearch').value='';
+  showBodegaLoading(true);
   openMod('bodegaMod');
   dot('busy');
-  apiGet({action:'getAll'}).then(function(r){
-    if(r.ok)labels=r.data||[];
+  flushPending().then(function(){return apiGet({action:'getAll'});}).then(function(r){
+    if(r.ok)labels=withPending(r.data||[]);
+    updateDupWarn();
     dot(r.ok?'ok':'err');
     renderBodega();
-    document.getElementById('bodegaLoading').classList.add('hidden');
-    document.getElementById('bodegaList').classList.remove('hidden');
+    showBodegaLoading(false);
   }).catch(function(){
     dot('err');
     renderBodega();
-    document.getElementById('bodegaLoading').classList.add('hidden');
-    document.getElementById('bodegaList').classList.remove('hidden');
+    showBodegaLoading(false);
   });
+}
+function showBodegaLoading(on){
+  document.getElementById('bodegaLoading').classList.toggle('hidden',!on);
+  document.getElementById('bodegaFind').classList.toggle('hidden',on);
+  document.getElementById('bodegaList').classList.toggle('hidden',on);
+}
+/* "l4", "L-04", "casa l04" and "L04" all find Casa L04. */
+function searchKey(s){
+  var k=(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(k.length>1&&'CASA'.indexOf(k)===0)return '';
+  return k.replace(/^CASA/,'');
+}
+function matchesHouse(name,q){
+  if(!q)return true;
+  if(searchKey(name).indexOf(q)>=0)return true;
+  var p=parseHouse(name);
+  return !!p&&(p.b+(+p.n))===q;
 }
 function renderBodega(){
   var list=document.getElementById('bodegaList');
+  var q=searchKey(document.getElementById('bodegaSearch').value);
   list.innerHTML='';
-  if(!labels.length){
-    list.innerHTML='<p style="font-size:13px;color:#888;text-align:center;padding:24px">No hay etiquetas guardadas</p>';
+  var items=labels.map(function(l){return {l:l,name:normName(l.name)||'Sin nombre'};})
+    .filter(function(x){return matchesHouse(x.name,q);})
+    .sort(function(a,b){return a.name.localeCompare(b.name,'es',{numeric:true});});
+  document.getElementById('bodegaCount').textContent=q?items.length+' de '+labels.length+' etiquetas':labels.length+' etiquetas';
+  if(!items.length){
+    list.innerHTML='<p style="font-size:13px;color:#888;text-align:center;padding:24px">'+
+      (labels.length?'Ninguna casa coincide con la búsqueda':'No hay etiquetas guardadas')+'</p>';
     return;
   }
-  labels.forEach(function(l){
+  items.forEach(function(x){
+    var l=x.l;
     var d=document.createElement('div');d.className='bitem';
-    d.innerHTML='<span class="bitem-name">'+esc(l.name)+'</span>'+
+    d.innerHTML='<span class="bitem-name">'+esc(x.name)+'</span>'+
       '<span class="bitem-meta">'+l.size+' esp.</span>'+
       '<div class="bitem-actions">'+
         '<button class="xbtn xedit" onclick="loadLabel(\''+l.id+'\')">Abrir</button>'+
@@ -633,15 +907,51 @@ function renderBodega(){
   });
 }
 function loadLabel(id){
+  saveIfDirty();
   var l=labels.find(function(x){return x.id===id;});
-  if(l){loadData(l);closeMod('bodegaMod');toast('Cargado: '+l.name);}
+  if(l){loadData(l);closeMod('bodegaMod');toast(legacyName?'El nombre "'+esc(legacyName)+'" no tiene el formato: poné letra y número':'Cargado: '+normName(l.name));}
 }
+/* Deleting needs the admin password. The script on the server checks it; the
+   password is never stored here. checkAdmin goes first because a script without
+   the password block would ignore the key and delete anyway. */
+var delId=null;
 function delLabel(id){
-  if(!confirm('¿Eliminar esta etiqueta?'))return;
-  labels=labels.filter(function(l){return l.id!==id;});
-  if(curId===id)curId=null;
-  renderBodega();
-  cloudDeleteLabel(id);
+  var l=labels.find(function(x){return x.id===id;});
+  if(!l)return;
+  delId=id;
+  document.getElementById('delText').textContent='Se va a eliminar '+(normName(l.name)||'Sin nombre')+' ('+l.size+' espacios). No se puede deshacer.';
+  document.getElementById('delKey').value='';
+  delMsg('');
+  openMod('delMod');
+  document.getElementById('delKey').focus();
+}
+function delMsg(m){document.getElementById('delErr').textContent=m;}
+function confirmDelete(){
+  var id=delId,key=document.getElementById('delKey').value,btn=document.getElementById('delBtn');
+  if(btn.disabled)return;
+  if(!key){delMsg('Escribí la clave de administrador');return;}
+  btn.disabled=true;btn.textContent='Verificando...';delMsg('');
+  dot('busy');
+  postWithTimeout({action:'checkAdmin',key:key}).then(function(r){
+    if(r.admin!==true)throw {msg:r.error==='bad_key'?'Clave incorrecta':r.error==='locked'?'Demasiados intentos. Esperá 15 minutos.':r.error==='no_key'?'Falta configurar ADMIN_KEY en el Apps Script':'Falta instalar la clave en el Apps Script. No se borró nada.'};
+    saveIfDirty();
+    return flushPending().then(function(){return postWithTimeout({action:'deleteLabel',id:id,key:key});});
+  }).then(function(r){
+    if(!r.ok)throw {msg:'La base de datos no pudo borrarla'};
+    delete pending[id];storePending();
+    labels=labels.filter(function(l){return l.id!==id;});
+    if(curId===id)clearAll();
+    updateDupWarn();
+    renderBodega();
+    closeMod('delMod');
+    dot('ok');toast('Etiqueta eliminada');
+  }).catch(function(e){
+    dot(e&&e.msg?'ok':'err');
+    delMsg(e&&e.msg||'Sin conexión. Intentá de nuevo.');
+  }).then(function(){
+    btn.disabled=false;btn.textContent='Eliminar';
+    document.getElementById('delKey').value='';
+  });
 }
 
 /* ── Circuit manager ────────────────────────────────────────── */
@@ -674,7 +984,7 @@ function addCircuit(){
   var v=document.getElementById('newCInput').value.trim();
   if(!v)return;
   if(opts.includes(v)){toast('Ya existe esa descripción');return;}
-  opts.push(v);reloadSels();
+  opts.push(v);
   toast('Agregado: '+v);
   document.getElementById('newCInput').value='';
   debouncedSave(cloudSaveCircuits);
@@ -682,7 +992,7 @@ function addCircuit(){
 function delCircuit(i){
   var name=opts[i];
   if(!confirm('¿Eliminar "'+name+'" de la lista?'))return;
-  opts.splice(i,1);reloadSels();renderCircuitList();
+  opts.splice(i,1);renderCircuitList();
   toast('Eliminado: '+name);
   debouncedSave(cloudSaveCircuits);
 }
@@ -691,7 +1001,7 @@ function delCircuit(i){
 document.getElementById('fileIn').addEventListener('change',function(e){
   var f=e.target.files[0];if(!f)return;
   var r=new FileReader();
-  r.onload=function(ev){logoData=ev.target.result;applyLogo();};
+  r.onload=function(ev){logoData=ev.target.result;applyLogo();markDirtyAndSave();};
   r.readAsDataURL(f);e.target.value='';
 });
 document.getElementById('defLogoIn').addEventListener('change',function(e){
@@ -700,6 +1010,7 @@ document.getElementById('defLogoIn').addEventListener('change',function(e){
   r.onload=function(ev){defaultLogoData=ev.target.result;lsSet('defaultLogo',defaultLogoData);applyDefLogo();toast('✓ Logo predeterminado guardado');};
   r.readAsDataURL(f);e.target.value='';
 });
+document.getElementById('delKey').addEventListener('keydown',function(e){if(e.key==='Enter')confirmDelete();});
 document.getElementById('newCInput').addEventListener('keydown',function(e){if(e.key==='Enter')addCircuit();});
 
 /* ── Toast ──────────────────────────────────────────────────── */
@@ -712,7 +1023,8 @@ function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace
 
 /* ── Print PDF ──────────────────────────────────────────────── */
 function printPDF(){
-  if(!gridRevealed){toast('Escribí el nombre y elegí el tamaño primero');return;}
+  commitHouse();
+  if(!gridRevealed){toast('Completá la casa y los espacios primero');return;}
   var d=getData(),items='';
   for(var i=1;i<=d.size;i++){
     items+='<div class="prow"><div class="pnum">'+i+'</div>'+
@@ -776,7 +1088,8 @@ function truncateText(ctx,text,maxWidth){
   return text.slice(0,Math.max(0,lo-1))+ell;
 }
 function exportImage(){
-  if(!gridRevealed){toast('Escribí el nombre y elegí el tamaño primero');return;}
+  commitHouse();
+  if(!gridRevealed){toast('Completá la casa y los espacios primero');return;}
   var d=getData();
   var PAD=18,HDR_H=84,HDR_GAP=14,ROW_H=34,ROW_GAP=8,COL_GAP=16,W=900;
   var rows=Math.ceil(d.size/2);
