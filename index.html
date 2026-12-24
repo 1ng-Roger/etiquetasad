@@ -23,7 +23,7 @@ button{-webkit-tap-highlight-color:transparent}
 :root{--g1:#f1f3ea;--g2:#e4e7da;--g3:#cae064;--g4:#add010;--g5:#1a1f02;--bg:#f5f6f1;--surface:#fff;--ink:#1a1f02;--ink2:#333;--muted:#686d59;--acc:#5f7300;--tile:#eef5cf;--danger:#b3261e;--danger-bg:#fde7e4}
 html.dark{color-scheme:dark;--g1:#262d14;--g2:#323a1d;--g3:#66781f;--bg:#12150a;--surface:#1c2110;--ink:#eef4d8;--ink2:#dfe7c6;--muted:#a9b38c;--acc:#cae064;--tile:#2c3517;--danger:#ff9d9d;--danger-bg:#4a2020}
 .hidden{display:none!important}
-.app{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px 110px}
+.app{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px 156px}
 .topbar{display:flex;align-items:center;gap:9px;height:36px}
 .topbar h2{font-size:14px;font-weight:600;flex:1}
 .topbar-logo{width:28px;height:28px;border-radius:8px;flex:none}
@@ -155,7 +155,7 @@ html.dark .hcard .box-body{fill:#262d14}html.dark .hcard .box-lid{fill:#3b4520}
 .icon-btn:active{background:var(--g1)}
 .icon-btn:last-child{margin-right:-10px}
 .icon-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:700px){.sheet{align-items:center}.sheet .mbox{height:min(86vh,760px);border-radius:28px}}
+@media(min-width:700px){.sheet{align-items:center}.sheet .mbox{height:min(86vh,760px);border-radius:28px}#bodegaMod .mbox,#pickMod .mbox,#circuitMod .mbox{height:min(76vh,760px)}}
 .minput{width:100%;height:50px;flex:none;padding:0 16px;border:2px solid transparent;border-radius:16px;font-size:16px;outline:none;background:var(--g1);color:var(--ink)}
 .minput::placeholder{color:var(--muted)}
 .minput:focus{border-color:var(--g4)}
@@ -367,7 +367,17 @@ html.dark .sp-pencil{fill:#262d14;stroke:#cae064}
 .fab-tag{border-radius:12px;padding:9px 13px}
 .bodega-loading{flex:1;min-height:0;padding-bottom:90px}
 /* ── Circui, the helper: a layer over the screen, nothing under it moves ── */
-.circui{position:fixed;inset:0;z-index:110;overflow:hidden;pointer-events:none}
+.circui{position:fixed;inset:0;z-index:110;pointer-events:none}
+.cc-pit{position:absolute;inset:0;overflow:hidden}
+.circui.cc-top{z-index:301}
+.cc-long{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.500px #fbfcf6) drop-shadow(0 0 1.500px #fbfcf6)}
+.cc-long>path{stroke:#282a16}
+.cc-long .r{stroke-width:7}.cc-long .w{stroke:#fbfcf6;stroke-width:2.800}.cc-long .h{stroke-width:9}
+.cc-long circle{fill:#add010;stroke:#282a16;stroke-width:2.400}
+.k-down .cc-look{transform:translate(-6px,24px)}
+.cc-call.cc-empty{background:radial-gradient(circle at 50% 35%,#14170a 45%,#3a4020)}
+.cc-call.cc-empty .cc-face{opacity:0;transition:none}
+#bodegaCondos.cc-focus,.bopen.cc-focus{outline-offset:-3px;border-radius:16px}
 .cc-svg{display:block;width:100%;height:100%;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
 .qcl{fill:none;stroke:#282a16}.qcw{fill:#fbfcf6}.qcg{fill:#add828}.qcd{fill:#282a16}.qcb,.qch{fill:#343434}.qci{fill:none;stroke:#fbfcf6;stroke-width:11}
 .qs1,.qs2,.qs3,.qs4{stroke:#282a16}.qs1{stroke-width:14}.qs2{stroke-width:18}.qs3{stroke-width:23}.qs4{stroke-width:27}.qs5{stroke-width:33}.qs6{stroke-width:36}
@@ -445,6 +455,16 @@ html.dark .cc-gloss{opacity:.32}
 @keyframes ccGlow{from{opacity:.35}to{opacity:.85}}
 /* a pale edge, so he can be told from the list behind him */
 .cc-over .cc-svg,.cc-over .cc-grip,.cc-over .cc-arms{filter:drop-shadow(0 0 1.500px #fbfcf6) drop-shadow(0 0 1.500px #fbfcf6)}
+/* the button that calls him; he sleeps there while he is not wanted */
+.cc-call{position:fixed;right:calc(max(18px,env(safe-area-inset-right)) + 7px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 70px);z-index:120;width:46px;height:46px;padding:0;border:2px solid var(--g4);border-radius:50%;background:var(--surface);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 5px 14px rgba(26,31,2,.2);transition:opacity .2s,transform .24s cubic-bezier(.3,1.4,.5,1)}
+.cc-face{display:block;width:100%;height:100%;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+.cc-call.k-zzz .cc-face{opacity:.6}
+.fab.open~.cc-call{opacity:0;transform:translateY(40px) scale(.4);pointer-events:none}
+.cc-call.cc-high{z-index:302;bottom:max(20px,env(safe-area-inset-bottom));width:52px;height:52px;animation:ccHigh .34s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ccHigh{from{transform:scale(0)}}
+#bodegaList,#pickList,#circuitScroll{padding-bottom:84px}
+#circuitMod summary,#newCInput{scroll-margin:100px 0 84px}
+.cc-say.cc-air{pointer-events:none}
 .circuit-row.cc-focus{outline:3px solid var(--g4);outline-offset:-4px;border-radius:18px;animation:rowIn .38s ease both}
 .cc-grip{position:absolute;left:0;bottom:0;overflow:visible}
 .cc-g{transition:transform .22s cubic-bezier(.3,1.5,.5,1);transform:translateY(230px)}
@@ -459,8 +479,12 @@ html.dark .cc-svg,html.dark .cc-grip,html.dark .cc-arms{filter:drop-shadow(1.500
 .cc-x::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#fff;border:3px solid #282a16}
 .cc-x::after{content:"";position:absolute;inset:11px;background:linear-gradient(45deg,transparent 42%,#282a16 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#282a16 42% 58%,transparent 58%)}
 .cc-focus,.home.in .hcard.cc-focus{outline:3px solid var(--g4);outline-offset:2px;animation:ccFocus .7s ease-in-out infinite alternate}
+/* where the window would cut the ring it goes inside */
+.sheet .chips.cc-focus,.sheet .chip.cc-focus,.bopen.cc-focus,.pitem.cc-focus,.cgroup summary.cc-focus{outline-offset:-3px;animation-name:ccFocusIn}
+.pitem.cc-focus{border-radius:16px}
+@keyframes ccFocusIn{to{outline-offset:-5px}}
 @keyframes ccFocus{to{outline-offset:6px}}
-@media(prefers-reduced-motion:reduce){.circui *,.cc-focus{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.circui *,.cc-focus,.cc-call{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:reduce){.home.in>*,.home.in .hcard,.home.in .hcard+.hcard,.citem,.citem.fresh,.landed .chero>div,.landed .cadd,.landed .cgroup,.writing .bolt-sparks,.fcard,.overlay,.sheet .mbox,.circuit-row,.fopt,.fhouse input,.arriving,.leaving{animation:none!important}.fstep,.seg::before,.circuits-track{transition:none!important}}
 </style>
 </head>
@@ -596,6 +620,8 @@ html.dark .cc-svg,html.dark .cc-grip,html.dark .cc-arms{filter:drop-shadow(1.500
   <button class="fab-main" id="fabMain" aria-label="Abrir menú" aria-expanded="false" aria-controls="fabMenu" onclick="toggleFab()"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-menu"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-close"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
+<button class="cc-call" id="ccCall" aria-label="Llamar a Circui" onclick="ccCall()"><svg class="cc-face" viewBox="496 240 940 940" aria-hidden="true"><path class="qcg" d="M966 280C733 280 544 473 544 712C544 742 547 772 553 802C573 905 640 1012 716 1092C776 1155 785 1222 793 1275C797 1298 808 1310 828 1310H1104C1124 1310 1135 1298 1139 1275C1147 1222 1156 1155 1216 1092C1292 1012 1359 905 1379 802C1385 772 1388 742 1388 712C1388 473 1199 280 966 280Z"/><path class="qch" d="M553 802C556 752 584 708 612 682C609 626 621 588 642 556C742 562 781 501 835 472C880 450 921 454 966 474C1011 454 1052 450 1097 472C1151 501 1190 562 1290 556C1311 588 1323 626 1320 682C1348 708 1376 752 1379 802C1385 772 1388 742 1388 712C1388 473 1199 280 966 280C733 280 544 473 544 712C544 742 547 772 553 802Z"/><path class="qci" d="M769 389C815 341 872 322 931 357M665 492C764 506 764 356 931 414M556 640C572 627 588 620 607 616M556 688C572 675 588 667 607 661"/><path class="qcl qs3" d="M627 549C742 572 781 501 835 472C880 450 921 454 966 474"/><path class="qcl qs3" d="M642 556C619 592 609 630 612 682C582 710 554 756 554 802"/><g transform="matrix(-1 0 0 1 1932 0)"><path class="qci" d="M769 389C815 341 872 322 931 357M665 492C764 506 764 356 931 414M556 640C572 627 588 620 607 616M556 688C572 675 588 667 607 661"/><path class="qcl qs3" d="M627 549C742 572 781 501 835 472C880 450 921 454 966 474"/><path class="qcl qs3" d="M642 556C619 592 609 630 612 682C582 710 554 756 554 802"/></g><path class="qcl qs3" d="M966 280V474"/><path class="qcl qs4" d="M966 280C733 280 544 473 544 712C544 742 547 772 553 802C573 905 640 1012 716 1092C776 1155 785 1222 793 1275C797 1298 808 1310 828 1310H1104C1124 1310 1135 1298 1139 1275C1147 1222 1156 1155 1216 1092C1292 1012 1359 905 1379 802C1385 772 1388 742 1388 712C1388 473 1199 280 966 280Z"/><path class="qcb qs2" d="M733 678C752 636 806 612 864 622C886 628 882 654 866 653C820 647 778 654 746 673Z"/><g transform="matrix(-1 0 0 1 1932 0)"><path class="qcb qs2" d="M733 678C752 636 806 612 864 622C886 628 882 654 866 653C820 647 778 654 746 673Z"/></g><g class="cc-eyes"><ellipse class="qcw qs2" cx="818" cy="813" rx="81" ry="94"/><ellipse class="qcw qs2" cx="1113" cy="813" rx="81" ry="94"/><g class="cc-look"><ellipse class="qcd" cx="829" cy="812" rx="44" ry="59"/><ellipse class="qcd" cx="1102" cy="812" rx="44" ry="59"/><ellipse class="qcw" cx="843" cy="790" rx="15" ry="17"/><ellipse class="qcw" cx="1116" cy="790" rx="15" ry="17"/></g></g><path class="qcb qs2 cc-tache" d="M966 949C912 912 868 934 828 964C810 978 795 983 782 978C788 1004 830 1022 878 1020C920 1018 948 1003 966 985C984 1003 1012 1018 1054 1020C1102 1022 1144 1004 1150 978C1137 983 1122 978 1104 964C1064 934 1020 912 966 949Z"/><g class="cc-lids"><path class="qcl qs3" d="M742 826Q818 892 894 826M1037 826Q1113 892 1189 826"/></g></svg></button>
+
 <!-- Settings -->
 <div class="overlay sheet hidden" id="setupMod">
   <div class="mbox">
@@ -723,9 +749,11 @@ html.dark .cc-svg,html.dark .cc-grip,html.dark .cc-arms{filter:drop-shadow(1.500
 
 <!-- Circui, the helper -->
 <div class="circui hidden" id="circui">
-  <svg class="cc-arms" id="ccArms" aria-hidden="true"><path/><path/></svg>
+  <div class="cc-pit" id="ccPit"><svg class="cc-arms" id="ccArms" aria-hidden="true"><path/><path/></svg>
   <button class="cc-man" id="ccMan" aria-label="Circui: pedir ayuda"><div class="cc-in"><svg class="cc-svg" viewBox="525 255 1080 1520" aria-hidden="true"><path class="cc-rays" d="M520 920L445 955M474 729L391 732M507 536L429 506M612 370L552 313M774 259L741 183M966 220L966 137M1158 259L1191 183M1320 370L1380 313M1425 536L1503 506M1458 729L1541 732M1412 920L1487 955"/><g class="cc-legs"><g class="cc-leg l1"><path class="qcl qs5" d="M882 1555C882 1600 884 1628 887 1660"/><path class="qcg qs4" d="M790 1740C775 1740 777 1722 783 1706C797 1677 829 1659 868 1659C914 1659 940 1698 940 1728C940 1737 936 1740 928 1740Z"/></g><g class="cc-leg l2"><path class="qcl qs5" d="M1050 1555C1050 1600 1048 1628 1045 1660"/><path class="qcg qs4" d="M1142 1740C1157 1740 1155 1722 1149 1706C1135 1677 1103 1659 1064 1659C1018 1659 992 1698 992 1728C992 1737 996 1740 1004 1740Z"/></g></g><g class="cc-body"><g class="cc-hip"><path class="qcl qs6" d="M765 1174C690 1194 645 1232 645 1278C645 1308 660 1334 682 1354"/><path class="qcw qs2" d="M682 1340C700 1319 734 1314 742 1335C762 1335 778 1340 796 1346V1456C788 1468 776 1476 763 1476C742 1493 698 1492 694 1455C694 1444 698 1438 696 1424C695 1414 692 1410 692 1404C666 1400 660 1364 682 1340Z"/><path class="qcl qs2" d="M742 1335L730 1346M698 1384C688 1414 706 1438 728 1451M763 1476C766 1470 768 1462 767 1454"/></g><g class="cc-wave"><path class="qcl qs6" d="M1160 1184C1245 1222 1318 1210 1382 1148"/><path class="qcw qs2" d="M1390 1153C1363 1143 1351 1113 1360 1100C1364 1094 1369 1093 1374 1095C1370 1078 1373 1062 1370 1044C1369 1025 1358 1008 1358 996C1358 984 1367 976 1379 976C1400 976 1412 998 1416 1031L1465 965C1477 948 1492 940 1502 947C1513 955 1513 967 1508 978C1522 965 1543 965 1552 978C1562 991 1555 1007 1546 1021C1562 1015 1576 1024 1573 1042C1569 1066 1530 1078 1513 1098C1492 1127 1470 1142 1441 1142C1441 1163 1413 1173 1390 1153Z"/><path class="qcl qs2" d="M1416 1031C1436 1046 1438 1064 1434 1079M1374 1095L1385 1106M1463 1019C1484 1022 1496 1042 1504 1062M1508 978L1479 1021M1546 1021L1504 1055M1426 1135L1442 1142"/><path class="qcl qs1 cc-zap" d="M1511 755L1444 835L1482 842L1467 905L1535 824L1496 815Z"/></g><g class="cc-up"><path class="qcl qs6" d="M1160 1202C1250 1232 1330 1236 1380 1196C1430 1156 1462 1110 1477 1052"/><path class="qcw qs2" d="M1489 881L1506 804C1509 788 1498 776 1485 776C1470 776 1464 788 1461 801L1446 899C1424 894 1410 918 1413 942C1414 963 1418 987 1426 1003C1418 1019 1437 1040 1461 1047C1485 1052 1517 1053 1527 1038C1535 1030 1533 1023 1535 1016C1554 1000 1561 984 1563 963C1578 952 1582 926 1575 909C1569 894 1549 895 1541 910C1546 883 1538 865 1517 865C1501 865 1493 873 1489 881Z"/><path class="qcl qs2" d="M1446 899C1474 891 1503 899 1506 921C1506 942 1479 947 1457 939M1485 947C1493 958 1495 968 1491 979M1535 1016C1527 1023 1519 1023 1511 1020M1449 1007C1441 1007 1433 1006 1426 1003M1541 910C1538 931 1527 947 1514 958M1563 963C1549 974 1530 968 1522 955"/></g><g class="cc-side"><path class="qcl qs6" d="M1160 1190C1215 1250 1300 1268 1382 1212"/><g transform="translate(1376 1206) rotate(80) translate(-1483 -1051)"><path class="qcw qs2" d="M1489 881L1506 804C1509 788 1498 776 1485 776C1470 776 1464 788 1461 801L1446 899C1424 894 1410 918 1413 942C1414 963 1418 987 1426 1003C1418 1019 1437 1040 1461 1047C1485 1052 1517 1053 1527 1038C1535 1030 1533 1023 1535 1016C1554 1000 1561 984 1563 963C1578 952 1582 926 1575 909C1569 894 1549 895 1541 910C1546 883 1538 865 1517 865C1501 865 1493 873 1489 881Z"/><path class="qcl qs2" d="M1446 899C1474 891 1503 899 1506 921C1506 942 1479 947 1457 939M1485 947C1493 958 1495 968 1491 979M1535 1016C1527 1023 1519 1023 1511 1020M1449 1007C1441 1007 1433 1006 1426 1003M1541 910C1538 931 1527 947 1514 958M1563 963C1549 974 1530 968 1522 955"/></g></g><g class="cc-swing b"><path class="qcl qs6" d="M1160 1180C1236 1200 1288 1256 1276 1336"/><g transform="translate(1270 1392) scale(-1.150 1.150)"><path class="qcw qs2" d="M-50-34C-54-62 50-66 56-32C76-22 78 10 62 22C60 56 20 66-6 58C-42 64-68 40-58 12C-72 0-68-24-50-34Z"/><path class="qcl qs2" d="M56-32C40-24 30-8 35 8M-58 12C-46 5-33 7-25 15"/></g></g><path class="qcd" d="M864 1545H1068V1588C1008 1616 924 1616 864 1588Z"/><rect class="qcw qs4" x="805" y="1470" width="322" height="79" rx="38"/><rect class="qcw qs4" x="797" y="1391" width="338" height="79" rx="38"/><rect class="qcw qs4" x="796" y="1311" width="340" height="80" rx="39"/><path class="qcg" d="M966 280C733 280 544 473 544 712C544 742 547 772 553 802C573 905 640 1012 716 1092C776 1155 785 1222 793 1275C797 1298 808 1310 828 1310H1104C1124 1310 1135 1298 1139 1275C1147 1222 1156 1155 1216 1092C1292 1012 1359 905 1379 802C1385 772 1388 742 1388 712C1388 473 1199 280 966 280Z"/><path class="cc-glow" d="M966 280C733 280 544 473 544 712C544 742 547 772 553 802C573 905 640 1012 716 1092C776 1155 785 1222 793 1275C797 1298 808 1310 828 1310H1104C1124 1310 1135 1298 1139 1275C1147 1222 1156 1155 1216 1092C1292 1012 1359 905 1379 802C1385 772 1388 742 1388 712C1388 473 1199 280 966 280Z"/><path class="qch" d="M553 802C556 752 584 708 612 682C609 626 621 588 642 556C742 562 781 501 835 472C880 450 921 454 966 474C1011 454 1052 450 1097 472C1151 501 1190 562 1290 556C1311 588 1323 626 1320 682C1348 708 1376 752 1379 802C1385 772 1388 742 1388 712C1388 473 1199 280 966 280C733 280 544 473 544 712C544 742 547 772 553 802Z"/><path class="qci" d="M769 389C815 341 872 322 931 357M665 492C764 506 764 356 931 414M556 640C572 627 588 620 607 616M556 688C572 675 588 667 607 661"/><path class="qcl qs3" d="M627 549C742 572 781 501 835 472C880 450 921 454 966 474"/><path class="qcl qs3" d="M642 556C619 592 609 630 612 682C582 710 554 756 554 802"/><g transform="matrix(-1 0 0 1 1932 0)"><path class="qci" d="M769 389C815 341 872 322 931 357M665 492C764 506 764 356 931 414M556 640C572 627 588 620 607 616M556 688C572 675 588 667 607 661"/><path class="qcl qs3" d="M627 549C742 572 781 501 835 472C880 450 921 454 966 474"/><path class="qcl qs3" d="M642 556C619 592 609 630 612 682C582 710 554 756 554 802"/></g><path class="qcl qs3" d="M966 280V474"/><path class="qcl qs4" d="M966 280C733 280 544 473 544 712C544 742 547 772 553 802C573 905 640 1012 716 1092C776 1155 785 1222 793 1275C797 1298 808 1310 828 1310H1104C1124 1310 1135 1298 1139 1275C1147 1222 1156 1155 1216 1092C1292 1012 1359 905 1379 802C1385 772 1388 742 1388 712C1388 473 1199 280 966 280Z"/><path class="qcb qs2" d="M733 678C752 636 806 612 864 622C886 628 882 654 866 653C820 647 778 654 746 673Z"/><path class="qcl qs1" d="M920 1303C918 1265 915 1235 908 1208C901 1176 888 1160 875 1167C861 1181 878 1216 925 1211"/><g transform="matrix(-1 0 0 1 1932 0)"><path class="qcb qs2" d="M733 678C752 636 806 612 864 622C886 628 882 654 866 653C820 647 778 654 746 673Z"/><path class="qcl qs1" d="M920 1303C918 1265 915 1235 908 1208C901 1176 888 1160 875 1167C861 1181 878 1216 925 1211"/></g><g class="cc-eyes"><ellipse class="qcw qs2" cx="818" cy="813" rx="81" ry="94"/><ellipse class="qcw qs2" cx="1113" cy="813" rx="81" ry="94"/><g class="cc-look"><ellipse class="qcd" cx="829" cy="812" rx="44" ry="59"/><ellipse class="qcd" cx="1102" cy="812" rx="44" ry="59"/><ellipse class="qcw" cx="843" cy="790" rx="15" ry="17"/><ellipse class="qcw" cx="1116" cy="790" rx="15" ry="17"/></g></g><path class="qcb qs2 cc-tache" d="M966 949C912 912 868 934 828 964C810 978 795 983 782 978C788 1004 830 1022 878 1020C920 1018 948 1003 966 985C984 1003 1012 1018 1054 1020C1102 1022 1144 1004 1150 978C1137 983 1122 978 1104 964C1064 934 1020 912 966 949Z"/><path class="qcw qs1" d="M978 1128L932 1197L965 1202L953 1254L1001 1182L970 1177Z"/><path class="qcw" d="M1028 1100L1003 1132L1017 1134L1011 1158L1036 1126L1021 1125Z"/><g class="cc-lids"><path class="qcl qs3" d="M742 826Q818 892 894 826M1037 826Q1113 892 1189 826"/></g><g class="cc-zs"><g class="cc-z"><path class="cc-zb" d="M1330 440h95L1330 535h95"/><path class="qcl qs4" d="M1330 440h95L1330 535h95"/></g><g class="cc-z"><path class="cc-zb" d="M1470 270h135L1470 405h135"/><path class="qcl qs4" d="M1470 270h135L1470 405h135"/></g><g class="cc-z"><path class="cc-zb" d="M1660 50h180L1660 230h180"/><path class="qcl qs4" d="M1660 50h180L1660 230h180"/></g></g><g class="cc-sweep"><path class="qcl qs6" d="M1160 1186C1240 1190 1296 1226 1322 1296"/><g transform="translate(1330 1312)"><g class="cc-broom"><rect x="-480" y="-480" width="960" height="960" fill="none"/><path class="qcl" stroke-width="46" d="M-46-330L44 262"/><path fill="none" stroke="#fbfcf6" stroke-width="16" d="M-46-330L44 262"/><path class="qcw qs2" d="M-8 286L104 268C140 330 172 382 190 418L-32 440C-26 390-14 340-8 286Z"/><path class="qcl qs1" d="M22 338L16 432M60 332L74 424M98 326L132 418"/><path class="qcg qs2" d="M-14 246L96 228L108 276L-8 294Z"/><path class="qcw qs2" d="M-50-34C-54-62 50-66 56-32C76-22 78 10 62 22C60 56 20 66-6 58C-42 64-68 40-58 12C-72 0-68-24-50-34Z"/><path class="qcl qs2" d="M56-32C40-24 30-8 35 8M-58 12C-46 5-33 7-25 15"/></g></g><g class="cc-dust"><circle cx="1600" cy="1700" r="26"/><circle cx="1660" cy="1650" r="18"/><circle cx="1690" cy="1716" r="22"/></g></g><g class="cc-wipe"><g class="cc-dirt"><path d="M1440 790C1540 710 1680 720 1760 800M1420 910C1540 840 1700 850 1800 930M1450 1030C1560 970 1690 980 1770 1050"/></g><g class="cc-shine"><path class="cc-star" d="M1700 690Q1700 790 1800 790Q1700 790 1700 890Q1700 790 1600 790Q1700 790 1700 690Z"/><path class="cc-star" d="M1530 574Q1530 640 1596 640Q1530 640 1530 706Q1530 640 1464 640Q1530 640 1530 574Z"/><path class="cc-star" d="M1790 946Q1790 1010 1854 1010Q1790 1010 1790 1074Q1790 1010 1726 1010Q1790 1010 1790 946Z"/></g><g transform="translate(1160 1190)"><g class="cc-rag"><rect x="-480" y="-480" width="960" height="960" fill="none"/><path class="qcl qs6" d="M0 0C100 26 190-20 238-130"/><g transform="translate(286 -240) scale(1.350) translate(-286 240)"><path class="qcg qs2" d="M170-330C230-352 330-350 392-318C376-270 392-220 410-172C340-150 250-140 178-160C192-216 186-272 170-330Z"/><path class="qcl qs1" d="M222-300C270-314 316-312 350-300M340-262C348-236 352-214 360-196"/></g><g transform="translate(256 -176)"><path class="qcw qs2" d="M-50-34C-54-62 50-66 56-32C76-22 78 10 62 22C60 56 20 66-6 58C-42 64-68 40-58 12C-72 0-68-24-50-34Z"/><path class="qcl qs2" d="M56-32C40-24 30-8 35 8M-58 12C-46 5-33 7-25 15"/></g></g></g></g><g class="cc-mug"><path class="qcl qs6" d="M1160 1190C1240 1276 1356 1262 1392 1160"/><g class="cc-cup"><g class="cc-steam"><path class="cc-zb" d="M1362 880C1336 846 1388 822 1362 784M1432 880C1406 846 1458 822 1432 784"/><path class="qcl qs2" d="M1362 880C1336 846 1388 822 1362 784M1432 880C1406 846 1458 822 1432 784"/></g><path class="qcl" stroke-width="30" d="M1480 960C1566 940 1566 1064 1478 1050"/><path class="qcw qs3" d="M1306 922H1486V1076C1486 1106 1466 1122 1440 1122H1352C1326 1122 1306 1106 1306 1076Z"/><path class="qcg" d="M1410 948L1364 1024L1392 1028L1378 1088L1434 1008L1404 1004Z"/><g transform="translate(1398 1128)"><path class="qcw qs2" d="M-50-34C-54-62 50-66 56-32C76-22 78 10 62 22C60 56 20 66-6 58C-42 64-68 40-58 12C-72 0-68-24-50-34Z"/><path class="qcl qs2" d="M56-32C40-24 30-8 35 8M-58 12C-46 5-33 7-25 15"/></g></g></g><g class="cc-swing a"><path class="qcl qs6" d="M768 1188C704 1206 650 1256 660 1336"/><g transform="translate(664 1392) scale(1.150)"><path class="qcw qs2" d="M-50-34C-54-62 50-66 56-32C76-22 78 10 62 22C60 56 20 66-6 58C-42 64-68 40-58 12C-72 0-68-24-50-34Z"/><path class="qcl qs2" d="M56-32C40-24 30-8 35 8M-58 12C-46 5-33 7-25 15"/></g></g></g></svg></div></button>
   <svg class="cc-grip" id="ccGrip" viewBox="525 -190 1080 190" aria-hidden="true"><g class="cc-g"><g transform="matrix(-1 0 0 1 1932 0)"><path class="qcw qs2" d="M1478 -175C1510 -175 1529 -137 1529 -93C1529 -49 1510 -13 1478 -13C1447 -13 1428 -49 1428 -93C1428 -137 1447 -175 1478 -175Z"/><path class="qcw qs2" d="M1415 -188C1447 -188 1466 -147 1466 -98C1466 -49 1447 -8 1415 -8C1384 -8 1365 -49 1365 -98C1365 -147 1384 -188 1415 -188Z"/><path class="qcw qs2" d="M1290 -109C1292 -55 1295 -8 1263 -8C1235 -8 1235 -39 1238 -65C1248 -134 1282 -183 1324 -183C1365 -183 1384 -131 1380 -77C1377 -36 1361 -8 1333 -8C1314 -8 1298 -24 1294 -49"/></g></g><g class="cc-g"><path class="qcw qs2" d="M1478 -175C1510 -175 1529 -137 1529 -93C1529 -49 1510 -13 1478 -13C1447 -13 1428 -49 1428 -93C1428 -137 1447 -175 1478 -175Z"/><path class="qcw qs2" d="M1415 -188C1447 -188 1466 -147 1466 -98C1466 -49 1447 -8 1415 -8C1384 -8 1365 -49 1365 -98C1365 -147 1384 -188 1415 -188Z"/><path class="qcw qs2" d="M1290 -109C1292 -55 1295 -8 1263 -8C1235 -8 1235 -39 1238 -65C1248 -134 1282 -183 1324 -183C1365 -183 1384 -131 1380 -77C1377 -36 1361 -8 1333 -8C1314 -8 1298 -24 1294 -49"/></g></svg>
+  </div>
+  <svg class="cc-long hidden" id="ccLong" aria-hidden="true"><path class="a"/><path class="r"/><path class="w"/><path class="h"/><circle/><g><path class="qcw qs2" d="M-50-34C-54-62 50-66 56-32C76-22 78 10 62 22C60 56 20 66-6 58C-42 64-68 40-58 12C-72 0-68-24-50-34Z"/><path class="qcl qs2" d="M56-32C40-24 30-8 35 8M-58 12C-46 5-33 7-25 15M-40-14C-20-22 14-22 34-14"/></g></svg>
   <div class="cc-say hidden" id="ccSay" role="status"></div>
 </div>
 
@@ -1295,8 +1323,10 @@ function cancelForm(){
 var view='home',viewRun=0,FLY=560;
 function setView(v){
   viewRun++;
+  if(v==='form'&&view==='label'&&ccState==='in'&&!ccSheet){ccBack=ccStep+(ccStep===2);ccBackSaid=false;} /* goes on when they come back */
+  var other=view!==v;
   view=v;
-  if(v!=='home')ccBye();
+  if(v!=='home'&&other)ccBye();
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   document.querySelectorAll('.ghost').forEach(function(g){g.remove();});
   document.querySelectorAll('.flown').forEach(function(e){e.classList.remove('flown');});
@@ -1548,7 +1578,8 @@ document.addEventListener('keydown',function(e){
 /* ── Modals ─────────────────────────────────────────────────── */
 function openMod(id){
   var el=document.getElementById(id);
-  ccBye();
+  if(id==='pickMod'&&view==='label'&&ccState==='in'){ccBack=ccStep+(ccStep===0);ccBackSaid=false;ccBye();} /* explaining: he goes on in there */
+  else if(id!=='pickMod'||view!=='label')ccBye(); /* otherwise he stays behind with his things */
   if(el._closed)el._closed(); /* it was still leaving */
   el.classList.remove('hidden');
 }
@@ -1558,6 +1589,7 @@ function closeMod(id,from){
   var el=document.getElementById(id);
   if(id==='setupMod')adminKey='';
   if(el.classList.contains('hidden')||el.classList.contains('closing'))return;
+  if(id===ccSheet)ccBye();
   if(!el.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){el.classList.add('hidden');return;}
   var box=el.querySelector('.mbox'),sheet=el.classList.contains('sheet'),anims=[],timers=[],tidy=null,total=sheet?340:220;
   var tools={
@@ -1593,7 +1625,8 @@ document.querySelectorAll('.overlay').forEach(function(o){
   var box=o.querySelector('.mbox'),y0=null,dy=0;
   function end(){
     if(y0===null)return;
-    y0=null;box.style.transform='';
+    y0=null;box.style.transform=ccEl('circui').style.transform='';
+    if(ccSheet&&dy>90)ccClear();
     if(dy>90)closeMod(o.id,dy);
   }
   [o.querySelector('.grab'),o.querySelector('.sheet-top')].forEach(function(h){
@@ -1602,6 +1635,7 @@ document.querySelectorAll('.overlay').forEach(function(o){
       if(y0===null)return;
       dy=Math.max(0,e.touches[0].clientY-y0);
       box.style.transform=dy?'translateY('+dy+'px)':'';
+      if(ccSheet)ccEl('circui').style.transform=box.style.transform; /* he goes along with the window */
       if(e.cancelable)e.preventDefault();
     },{passive:false});
     h.addEventListener('touchend',end);
@@ -1635,7 +1669,7 @@ function clearAll(v){
   setHouse('');
   gridRevealed=false;
   openForm(false);
-  ccTurn=0;ccMute=false;ccSeen='';
+  ccBack=null;ccTurns={};ccTurn=0;ccSeen='';ccBye();
   setView(v);
   if(v==='home')showHome();
   window.scrollTo(0,0);
@@ -1644,10 +1678,16 @@ function clearAll(v){
 /* He looks in over the lower edge of the screen, as over a window sill. If
    nobody answers he leaves; if he is touched he climbs in and shows the buttons.
    He comes back to wave, without a word, until something is chosen. */
-var CC_REST=9000,ccTalk=null,ccBags={},ccStill=0;
-var CC_WAIT=5000,ccTurn=0,ccMute=false,ccReachRun=0,ccVt=0,ccVh=0,ccCard=null,ccLow=false,ccWas='',ccSeen='',ccDrag=null,ccRun=0,ccState='',ccAt={x:0,y:0},ccH=0,ccW=0,ccStep=0,ccLeft=false;
+var CC_REST=9000,ccRest=CC_REST,ccQuiet=0,ccTalk=null,ccBags={},ccStill=0;
+var CC_WAIT=5000,ccTurn=0,ccMute=!!lsGet('circuiOff'),ccReachRun=0,ccVt=0,ccVh=0,ccCard=null,ccLow=false,ccWas='',ccSeen='',ccDrag=null,ccWide=0,ccCalled=false,ccSheet='',ccLabelQuiet=0,ccFrom=false,ccArm=null,ccArmRun=0,ccTurns={},ccBack=null,ccBackSaid=false,ccFollowT=null,ccRun=0,ccState='',ccAt={x:0,y:0},ccH=0,ccW=0,ccStep=0,ccLeft=false;
 /* In the form he says one thing the first time, another the second, and then only waves. */
 function ccLines(scene){
+  if(!scene)return [ /* changing the data of a label */
+    [['¿Algo que corregir?',1],['Cambiá el dato y tocá Listo',0]],
+    [['Tranquilo',1],['Los circuitos no se borran',0]]];
+  if(scene==='circ')return [[['¿Cómo se ordenan?',1],['Tocame y te explico los grupos',0]]];
+  if(scene==='pick')return [[['¿Cuál circuito es?',1],['Tocame y te explico los iconos',0]]];
+  if(scene==='bodega')return [[['¿Buscás una casa?',1],['Tocame y te explico la bodega',0]]];
   if(scene==='home')return [[['¡Hola! Soy Circui',1],['¿Ocupás ayuda?',0]]];
   if(scene==='label')return [[['¿Ocupás ayuda?',1],['Tocame y te explico la etiqueta',0]]];
   if(scene==='condo')return [
@@ -1680,8 +1720,28 @@ var CC_TOUR={home:[
   {q:'#segEven',at:'right',t:'Impares y pares',m:'Cambiá de lado aquí o deslizando'},
   {q:'.head-edit',at:'left',t:'Los datos',m:'Tocá el nombre si ocupás corregirlos'},
   {q:'#fabMain',at:'side',t:'Menú',m:'Aquí la imprimís en PDF o como imagen'}
+],bodega:[
+  {q:'#bodegaSearch',x:.8,y:12,t:'Buscar',m:'Escribí la casa, por ejemplo L04'},
+  {q:'#bodegaCondos',x:.78,y:8,t:'Condominios',m:'Tocá uno para ver solo esas casas'},
+  {q:'.bopen',list:'bodegaList',x:.8,y:.5,t:'Las casas',m:'Tocá una para abrir su etiqueta'},
+  {q:'.bitem>.icon-btn',list:'bodegaList',x:.5,y:4,t:'Eliminar',m:'En los tres puntos, con la clave'},
+  {q:'#bodegaMod .sheet-top .icon-btn',x:.66,y:9,t:'Configuración',m:'Solo para el administrador'}
+],circ:[
+  {q:'#circuitList summary',x:.62,y:14,t:'Clasificación',m:'Cada circuito va en su grupo. Tocá uno para abrirlo'},
+  {q:'[data-kind=luz] summary',x:.62,y:.5,t:'Iluminación',m:'Los que empiezan con Iluminación'},
+  {q:'[data-kind=toma] summary',x:.62,y:.5,t:'Tomacorrientes',m:'Los que empiezan con Toma y no son de 240'},
+  {q:'[data-kind=t240] summary',x:.62,y:.5,t:'Tomas de 240',m:'Los que dicen 240 en el nombre'},
+  {q:'[data-kind=otro] summary',x:.62,y:.5,t:'Equipos y otros',m:'Los demás, como lavadora o microondas'},
+  {q:'#newCInput',x:.8,y:10,t:'Agregar',m:'Escribilo y se acomoda solo en su grupo'}
+],pick:[
+  {q:'#pickKinds .chip:nth-child(2)',x:.5,y:5,t:'Iluminación',m:'Con el bombillo ves solo las luces'},
+  {q:'#pickKinds .chip:nth-child(3)',x:.5,y:5,t:'Tomacorrientes',m:'Con la toma ves los que no son de 240'},
+  {q:'#pickKinds .chip:nth-child(4)',x:.5,y:5,t:'240',m:'Todo lo que dice 240 en el nombre'},
+  {q:'#pickKinds .chip:nth-child(5)',x:.5,y:5,t:'Equipos y otros',m:'Con el rayo ves todos los demás'},
+  {q:'#pickSearch',x:.8,y:12,t:'Buscar',m:'O escribí parte del nombre'},
+  {q:'.pitem:not(.clear)',list:'pickList',x:.8,y:.5,t:'La lista',m:'Tocá uno y queda en ese espacio'}
 ]};
-function ccTour(){return CC_TOUR[view]||CC_TOUR.home;}
+function ccTour(){return ccSheet?CC_TOUR[CC_SHEETS[ccSheet]]:CC_TOUR[view]||CC_TOUR.home;}
 /* What he says to pass the time. */
 var CC_JOKES=[
   ['Yo no me canso','Solo me fundo'],
@@ -1695,17 +1755,84 @@ var CC_JOKES=[
 ];
 var CC_ACTS=[ccSweep,ccWipe,ccNap,ccCoffee,ccIdea];
 function ccEl(id){return document.getElementById(id);}
+/* Sent away he stays away, also the next time the app is opened, until his button is touched. */
+function ccSetMute(on){
+  if(on)ccBack=null;
+  ccMute=on;lsSet('circuiOff',on?'1':'');ccFace();
+  if(on&&!ccCalm())ccEl('ccCall').animate([{transform:'none'},{transform:'scale(1.25)'},{transform:'scale(.94)'},{transform:'none'}],{duration:420,delay:260,easing:'ease-out'});
+}
+function ccFace(){
+  ccEl('ccCall').classList.toggle('k-zzz',ccMute);
+  ccEl('ccCall').setAttribute('aria-label',ccMute?'Despertar a Circui':'Llamar a Circui');
+}
+ccFace();
+/* Over the storeroom too, once the list is there. */
+function ccShelf(){ccEl('ccCall').classList.toggle('cc-high',!!ccStore());}
+if(window.MutationObserver)document.querySelectorAll('.overlay,#bodegaLoading,#circuitMod .mbox').forEach(function(o){new MutationObserver(ccShelf).observe(o,{attributes:true,attributeFilter:['class']});});
+/* His button: he comes at once; touched again while he is here, he helps. */
+function ccCall(){
+  if(ccMute)ccSetMute(false);
+  if(ccState&&ccState!=='out'&&(ccSheet||!ccStore())){ccTouch();return;}
+  ccClear();ccWas=ccScene();
+  var form=view==='form'&&!ccStore(),talk;
+  ccTurn=form&&ccTurn===1?1:0;
+  talk=form?ccLines(ccWas)[ccTurn]:[['¡Aquí estoy!',1],['Tocame y te explico',0]];
+  if(ccBox()){ccPop(talk);return;}
+  if(document.activeElement)document.activeElement.blur(); /* the keyboard makes room for him */
+  ccAfter(420,function(){ccCalled=true;ccPop(talk);});
+}
+/* Where he is when his head is exactly the face on the button. */
+function ccInside(){
+  var b=ccEl('ccCall').getBoundingClientRect(),s=(b.width-4)*.898/(ccW*.781);
+  return {x:b.left+b.width/2-ccW/2+s*ccW*.092,y:b.top+b.height/2-ccVt-ccH/2+s*ccH*.2,s:s};
+}
+function ccPop(talk){
+  var form,x,y,mid;
+  ccStage(0,0);ccTalk=talk;
+  form=ccSheet||view==='form'; /* there he ends behind an edge */
+  if(form)ccState='peek';
+  ccFrom=!form;
+  x=form?ccSillX(3):ccRight();y=form?ccEdge(1325):ccVh-ccH-4;
+  ccAt=ccInside();
+  var a=ccAt,btn=ccEl('ccCall'),fly=ccCalm()?0:ccSheet?1000:820,v=window.visualViewport;
+  btn.classList.add('cc-empty');
+  if(fly)btn.animate([{transform:'none'},{transform:'scale(1.18,.86)'},{transform:'scale(.9,1.12)'},{transform:'none'}],{duration:360,easing:'ease-out'});
+  ccGo(a.x,a.y,0,'',null,a.s);
+  ccLook('hang','up');
+  if(ccCard)ccEl('circui').style.height=(v?v.height:innerHeight)+'px'; /* over the card, then down behind it */
+  mid=ccCard?[{x:a.x-6,y:a.y-40,s:.8,r:-6,o:.25},{x:x,y:ccVh-ccH-8,r:5,o:.72,e:'ease-in'}]:[{x:a.x-8,y:a.y-ccH*.62,s:.85,r:-8,o:.42},{x:x+(a.x-x)*.35,y:Math.min(a.y,y)-ccH*.3,r:6,o:.68,e:'ease-in'}];
+  ccGo(x,y,fly,'',mid);
+  if(ccCard)ccAfter(fly*.72,function(){ccEl('circui').style.height=ccVh+'px';});
+  ccAfter(fly,function(){
+    if(form){
+      ccEl('ccGrip').style.transform='translateX('+ccAt.x+'px)';
+      ccReach(++ccReachRun);ccHands(true,false);
+    }else ccSquash();
+    ccLook('wave');
+    ccSay(talk,ccSide());
+    ccAfter(CC_WAIT,form?ccDown:ccOut);
+  });
+}
+function ccIntoButton(){
+  var ms=ccCalm()?0:700,x=ccAt.x,y=ccAt.y,b=ccInside();
+  ccRun++;ccState='out';ccHush();ccFocus();
+  ccEl('ccCall').classList.add('cc-empty');
+  ccLeft=false;ccLook('hang','right');
+  ccGo(b.x,b.y,ms,'',[{x:x+(b.x-x)*.55,y:Math.min(y,b.y-ccH*.3)-ccH*.35,s:.9,r:8,o:.5,e:'ease-in'},{x:b.x,y:b.y-ccH*.4,s:.75,o:.78,e:'ease-in'}],b.s);
+  ccAfter(ms,ccGone);
+}
+ccEl('ccCall').addEventListener('mousedown',function(e){e.preventDefault();});
 function ccCalm(){return !document.body.animate||matchMedia('(prefers-reduced-motion:reduce)').matches;}
 function ccAfter(ms,fn){var r=ccRun;setTimeout(function(){if(r===ccRun)fn();},ms);}
 function ccLook(pose,eyes,walk){
-  ccEl('ccMan').className='cc-man p-'+pose+(eyes?' k-'+eyes:'')+(walk?' cc-walk':'')+(ccLeft?' cc-left':'')+(ccState==='in'||ccState==='gag'?' cc-out':ccState==='peek'?' cc-sill':'');
+  ccEl('ccMan').className='cc-man p-'+pose+(eyes?' k-'+eyes:'')+(walk?' cc-walk':'')+(ccLeft?' cc-left':'')+(!ccSheet&&(ccState==='in'||ccState==='gag')?' cc-out':ccSheet||ccState==='peek'?' cc-sill':'');
 }
 function ccHands(l,r){var g=document.querySelectorAll('.cc-g');g[0].classList.toggle('on',l);g[1].classList.toggle('on',r);}
 /* Moves him to x,y; "mid" are places on the way. */
-function ccGo(x,y,ms,ease,mid){
-  var man=ccEl('ccMan'),from=ccAt,at=function(p){return 'translate('+p.x+'px,'+p.y+'px) rotate('+(p.r||0)+'deg)';};
+function ccGo(x,y,ms,ease,mid,size){
+  var man=ccEl('ccMan'),from=ccAt,at=function(p){return 'translate('+p.x+'px,'+p.y+'px) rotate('+(p.r||0)+'deg) scale('+(p.s||1)+')';};
   man.getAnimations&&man.getAnimations().forEach(function(a){if(a.id==='go')a.cancel();});
-  ccAt={x:x,y:y};
+  ccAt={x:x,y:y,s:size};
   man.style.transform=at(ccAt);
   if(!ms||ccCalm())return;
   man.animate([{transform:at(from)}].concat((mid||[]).map(function(p){return {transform:at(p),offset:p.o,easing:p.e||'ease-in-out'};}),[{transform:at(ccAt)}]),
@@ -1717,20 +1844,25 @@ function ccBox(){
   var v=window.visualViewport,zoom=v&&v.scale>1.05,el=ccEl('circui').style;
   ccVt=v&&!zoom?v.offsetTop:0;ccVh=v&&!zoom?v.height:innerHeight;ccCard=null;ccLow=false;
   var fits=true;
-  if(view==='form'){
+  ccSheet=ccStore();ccEl('circui').classList.toggle('cc-top',!!ccSheet);
+  if(ccSheet){ /* behind the window, looking over its upper edge */
+    ccCard=document.querySelector('#'+ccSheet+' .mbox').getBoundingClientRect();ccVt=0;ccVh=ccCard.top;fits=ccVh>=70;
+  }else if(view==='form'){
     var c=document.querySelector('.fcard').getBoundingClientRect(),below=ccVt+ccVh-c.bottom,above=c.top-ccVt;
     if(below<205&&above>=112){ccCard=c;ccVh=above;ccLow=above<250;}
     else if(below<(ccScene()==='condo'?90:205)){
       ccLow=below>=120&&ccEl('fabMain').getBoundingClientRect().left>=250;fits=ccLow;
+      if(ccCalled&&!fits)ccLow=ccEl('fabMain').getBoundingClientRect().left>=250; /* asked for: small, covering as little as possible */
     }
   }
+  ccWide=innerWidth;
   el.top=ccVt+'px';el.bottom='auto';el.height=ccVh+'px';
   return fits;
 }
 function ccSize(){
-  var c=document.querySelector(view==='form'?'.fcard':'.hcards').getBoundingClientRect();
-  ccEl('circui').classList.toggle('cc-over',view==='label');
-  ccH=view==='label'?128:Math.round(Math.max(104,Math.min(150,ccLow?112:ccCard?150:ccVh-(c.bottom-ccVt)-14)));ccW=Math.round(ccH*1080/1520);
+  var c=document.querySelector(ccSheet?'#'+ccSheet+' .mbox':view==='form'?'.fcard':'.hcards').getBoundingClientRect();
+  ccEl('circui').classList.toggle('cc-over',view==='label'&&!ccSheet);
+  ccH=ccSheet?Math.round(Math.min(150,(ccVh-5)/.704)):view==='label'?128:Math.round(Math.max(104,Math.min(150,ccLow?112:ccCard?150:ccVh-(c.bottom-ccVt)-14)));ccW=Math.round(ccH*1080/1520);
   var man=ccEl('ccMan'),g=ccEl('ccGrip');
   man.style.width=ccW+'px';man.style.height=ccH+'px';
   g.style.width=ccW+'px';g.style.height=ccW*190/1080+'px';
@@ -1739,42 +1871,62 @@ function ccSize(){
 function ccEdge(line){return ccVh-(line-255)/1520*ccH;}
 /* Each time from another place, always clear of the menu button. */
 function ccSillX(turn){
+  if(ccSheet)return Math.round(ccCard.right-ccW-5);
   var a=24,b=Math.max(a,innerWidth-ccW-88);
   if(ccLow)return ccCard?Math.round(ccCard.left+10):19;
   if(ccCard){a=ccCard.left+46;b=Math.max(a,ccCard.right-ccW-46);}
   return Math.round(a+(b-a)*[.25,1,.6,0][turn%4]);
 }
 function ccGreet(){
-  ccClear();ccTurn=0;ccMute=false;ccWas='home';
-  ccAfter(1000,function(){if(ccReady())ccPeek();else ccLoop();});
+  ccClear();ccTurn=0;ccWas='home';
+  ccAfter(1000,function(){if(ccReady()&&!ccMute)ccPeek();else ccLoop();});
 }
 /* The places where he looks in: the start screen, each step of a new label and the label itself. */
+/* The window in front where he can help (id), once it has loaded and with nothing over it. */
+function ccRising(box){return !!box.getAnimations&&box.getAnimations().some(function(a){return a.animationName==='sheetIn'&&a.playState==='running';});}
+document.addEventListener('animationend',function(e){if(e.animationName==='sheetIn')ccShelf();});
+var CC_SHEETS={bodegaMod:'bodega',pickMod:'pick',circuitMod:'circ'};
+function ccStore(){
+  var o=document.querySelectorAll('.overlay:not(.hidden)'),id=o.length===1?o[0].id:'';
+  return CC_SHEETS[id]&&!o[0].classList.contains('closing')&&!o[0].querySelector('.intro')&&!ccRising(o[0].querySelector('.mbox'))&&(id!=='bodegaMod'||ccEl('bodegaLoading').classList.contains('hidden'))?id:'';
+}
 function ccScene(){
-  return view==='home'||view==='label'?view:view!=='form'||formEdit?'':!draft.c?'condo':!houseOk()?(draft.b?'num':'house'):!draft.size?'size':'';
+  return CC_SHEETS[ccStore()]||(view==='home'||view==='label'?view:view!=='form'||formEdit?'':!draft.c?'condo':!houseOk()?(draft.b?'num':'house'):!draft.size?'size':'');
 }
 function ccReady(){
-  return !!ccScene()&&ccBox()&&!document.hidden&&!document.querySelector('.overlay:not(.hidden)')&&!ccEl('fab').classList.contains('open');
+  return !!ccScene()&&ccBox()&&!document.hidden&&(ccSheet||!document.querySelector('.overlay:not(.hidden)'))&&!ccEl('fab').classList.contains('open');
 }
-/* Five quiet seconds, counted again if something was open. */
+/* Five quiet seconds, counted again if something was open. On the label the
+   count goes on, so he also comes out while someone fills it in. */
 function ccLoop(quiet){
   var scene=ccScene();
-  if(scene!==ccWas){ccWas=scene;ccTurn=0;quiet=0;}
-  if(ccMute||!scene)return;
-  if((quiet||0)>=(scene==='label'&&ccTurn?CC_REST:CC_WAIT)){if(scene==='label'&&ccTurn)ccFun();else ccPeek();return;}
-  ccAfter(500,function(){ccLoop(ccReady()?(quiet||0)+500:0);});
+  if(scene!==ccWas){
+    var past=ccWas==='pick'?ccLabelQuiet+ccQuiet:0; /* choosing circuits counts as time on the label */
+    if(scene==='pick'&&ccWas==='label')ccLabelQuiet=ccQuiet;
+    ccTurns[ccWas]=ccTurn;ccWas=scene;ccTurn=/^(home|label|pick)$/.test(scene)?ccTurns[scene]||0:0;
+    quiet=scene==='label'?Math.min(past,(ccTurn?ccRest:CC_WAIT)-500):0;
+  }
+  ccQuiet=quiet=quiet||0;
+  if(ccMute)return;
+  if(ccBack!==null&&ccRejoin(quiet))return;
+  if(!scene){ccAfter(500,ccLoop);return;}
+  var idle=scene==='label'&&ccTurn,wait=idle?ccRest:CC_WAIT;
+  if(quiet>=wait&&!(scene==='pick'&&ccTurn)){if(idle)ccFun();else ccPeek();return;}
+  ccAfter(500,function(){ccLoop(ccReady()?quiet+500:scene==='label'&&!document.hidden?Math.min(quiet+500,wait-500):0);});
 }
+function ccSide(){return ccSheet?'left':ccLow?'right':'top';}
 function ccPeek(joke){
   var turn=ccTurn++,talk=joke||ccLines(ccScene())[turn],at=0;
   ccTalk=talk;
   ccState='peek';ccLeft=false;ccBox();ccSize();
   ccEl('circui').classList.remove('hidden');
-  ccAt={x:ccSillX(talk&&turn&&!joke?3:turn),y:ccVh+10};ccGo(ccAt.x,ccAt.y);
+  ccAt={x:ccSillX(joke?Math.floor(Math.random()*4):talk&&turn?3:turn),y:ccVh+10};ccGo(ccAt.x,ccAt.y);
   ccEl('ccGrip').style.transform='translateX('+ccAt.x+'px)';
   ccLook('grip','up');
   ccReach(++ccReachRun);
   ccAfter(60,function(){ccHands(true,false);});
   ccAfter(180,function(){ccHands(true,true);});
-  if(talk&&!turn){
+  if(talk&&!turn&&!joke){
     ccAfter(420,function(){ccGo(ccAt.x,ccEdge(925),420,'cubic-bezier(.3,1.4,.5,1)');});
     ccAfter(950,function(){ccLook('grip','left');});
     ccAfter(1400,function(){ccLook('grip','right');});
@@ -1783,25 +1935,22 @@ function ccPeek(joke){
   ccAfter(at+420,function(){ccLook('grip');ccGo(ccAt.x,ccEdge(talk?1325:1215),380,'cubic-bezier(.3,1.4,.5,1)');});
   ccAfter(at+720,function(){
     ccHands(true,false);ccLook('wave');
-    if(talk)ccSay(talk,ccLow?'right':'top');
+    if(talk)ccSay(talk,ccSide());
     ccAfter(CC_WAIT,ccDown);
   });
 }
-/* Nobody wants help: by turns he does something or says something. */
+/* Draws from a shuffled bag: all of them come out before any is repeated. */
 function ccDraw(name,list){
   var bag=ccBags[name]||[];
-  if(!bag.length){bag=list.slice().sort(function(){return Math.random()-.5;});if(bag[0]===ccBags[name+'Was'])bag.push(bag.shift());}
+  if(!bag.length){bag=list.slice();for(var i=bag.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[k];bag[k]=t;}if(bag[0]===ccBags[name+'Was'])bag.push(bag.shift());}
   ccBags[name]=bag;
   return ccBags[name+'Was']=bag.shift();
 }
-function ccFun(){
-  if(ccTurn===1&&!ccCalm()&&!ccBags.swept){ccBags.swept=true;ccSweep();}
-  else if(ccTurn%2&&!ccCalm())ccDraw('acts',CC_ACTS)();
-  else{
-    var j=ccTurn===2?ccCount():ccDraw('jokes',CC_JOKES);
-    ccPeek([[j[0],1],[j[1],0]]);
-  }
-}
+/* Nobody wants help: he does something or says something, never in the same order. */
+function ccFun(){(ccCalm()?ccJoke:ccDraw('fun',CC_ACTS.concat([ccJoke,ccJoke,ccTally])))();}
+function ccQuip(j){ccPeek([[j[0],1],[j[1],0]]);}
+function ccJoke(){ccQuip(ccDraw('jokes',CC_JOKES));}
+function ccTally(){ccQuip(ccCount());}
 /* How the label is going. */
 function ccCount(){
   var used=filledCount(getData().circuits),left=sz-used;
@@ -1827,7 +1976,7 @@ function ccSweep(){
 }
 /* Jumps up from below, does his thing and jumps back. */
 function ccHop(pose,eyes,talk,wait,hold){
-  ccStage(Math.round(24+(ccRight()-24)*(ccTurn%4===1?.5:.15)),ccVh+10);
+  ccStage(Math.round(24+(ccRight()-24)*(.05+Math.random()*.6)),ccVh+10);
   var x=ccAt.x,y=ccVh-ccH-4;
   ccLook('hang','up');
   ccGo(x,y,560,'',[{x:x,y:y-26,r:4,o:.62,e:'ease-in'}]);
@@ -1838,7 +1987,7 @@ function ccHop(pose,eyes,talk,wait,hold){
 function ccWipe(){
   ccHop('wipe','right',[['¡Rechinando!',1],['Ahora sí se ve todo clarito',0]],2400,4200);
   ccAfter(2700,function(){ /* the whole screen shines */
-    var g=document.createElement('div');g.className='cc-gloss';ccEl('circui').insertBefore(g,ccEl('circui').firstChild);
+    var g=document.createElement('div');g.className='cc-gloss';ccEl('ccPit').insertBefore(g,ccEl('ccPit').firstChild);
     setTimeout(function(){g.remove();},1000);
   });
 }
@@ -1848,7 +1997,7 @@ function ccIdea(){ccHop('up cc-lit','up',[['¡Se me prendió!',1],['Es que tengo
 function ccNap(){
   ccTurn++;ccState='peek';ccTalk=null;ccLeft=false;ccBox();ccSize();
   ccEl('circui').classList.remove('hidden');
-  ccAt={x:ccSillX(ccTurn),y:ccVh+10};ccGo(ccAt.x,ccAt.y);
+  ccAt={x:ccSillX(Math.floor(Math.random()*4)),y:ccVh+10};ccGo(ccAt.x,ccAt.y);
   ccEl('ccGrip').style.transform='translateX('+ccAt.x+'px)';
   ccLook('grip','zzz');ccReach(++ccReachRun);
   ccAfter(60,function(){ccHands(true,true);ccGo(ccAt.x,ccEdge(1215),900,'ease-out');});
@@ -1860,7 +2009,7 @@ function ccNap(){
 /* While his hands hold the edge the arms reach from the shoulders to them. */
 function ccReach(run){
   var arms=ccEl('ccArms').children,g=document.querySelectorAll('.cc-g'),k=ccW/1080,c=ccEl('ccMan').getBoundingClientRect(),grip=ccEl('ccGrip').getBoundingClientRect();
-  var on=run===ccReachRun&&(ccState==='peek'||ccState==='climb');
+  var on=run===ccReachRun&&(ccState==='peek'||ccState==='climb'||ccSheet&&ccState==='in');
   [-1,1].forEach(function(s,i){
     if(!on||!g[i].classList.contains('on')){arms[i].setAttribute('d','');return;}
     var mx=(c.left+c.right)/2-ccW/2+441*k,sx=mx+s*150*k,sy=c.top-ccVt+840*k,hx=grip.left+(441+s*328)*k,hy=ccVh-150*k;
@@ -1874,7 +2023,46 @@ function ccReach(run){
 function ccStirred(){
   var now=JSON.stringify(draft);
   if(view!=='form'||now===ccSeen)return;
-  ccSeen=now;ccBye();
+  ccSeen=now;
+  if(ccState==='peek'&&ccTalk&&!ccSheet)ccFollow();else ccBye();
+}
+/* The form moved or has a new question while he is there: he goes on with it. */
+function ccFollow(){
+  if(!ccTalk){ccBye();return;}
+  clearTimeout(ccFollowT);
+  ccFollowT=setTimeout(function(){
+    if(ccState!=='peek'||view!=='form'||ccSheet||ccDrag)return;
+    var scene=ccScene(),was=[ccVt,ccVh,!!ccCard,ccLow].join();
+    if(!scene&&!formEdit){ccBye();return;}
+    if(scene!==ccWas){ccWas=scene;ccTurn=1;}
+    var talk=ccLines(scene)[ccTurn>1?1:0],fits=ccBox();
+    if(!fits){ccBye();return;}
+    if([ccVt,ccVh,!!ccCard,ccLow].join()!==was){ccTurn=ccTurn>1?1:0;ccClear();ccPeek(talk);return;}
+    ccRun++;ccSize();ccTalk=talk;
+    ccHands(true,false);ccLook('wave');ccGo(ccAt.x,ccEdge(1325),200);
+    ccEl('ccGrip').style.transform='translateX('+ccAt.x+'px)';
+    ccAfter(210,function(){ccSay(talk,ccSide());});
+    ccAfter(CC_WAIT,ccDown);
+  },380);
+}
+/* He was showing the label and they opened its data: he helps there too, and
+   when they come back he takes up the explanation where he left it. */
+function ccRejoin(quiet){
+  if(ccStore()==='pickMod'){
+    if(ccBackSaid)return false;
+    if(quiet<500||!ccBox()){ccAfter(400,function(){ccLoop(500);});return true;}
+    ccBackSaid=true;ccPeek(ccLines('pick')[0]);
+    ccAfter(1700,ccTouch);
+    return true;
+  }
+  var edit=view==='form'&&formEdit;
+  if(!edit&&view!=='label'){ccBack=null;return false;}
+  if(edit&&ccBackSaid)return false;
+  if(quiet<500||document.querySelector('.leaving,.overlay:not(.hidden)')){ccAfter(500,function(){ccLoop(Math.min(quiet,500)+500);});return true;}
+  if(edit){ccBackSaid=true;ccPeek(ccLines('')[0]);return true;}
+  var i=ccBack;ccBack=null;
+  ccTop();ccStage(null,null);ccState='in';ccShow(i);
+  return true;
 }
 /* Nobody answered: back down behind the edge. */
 function ccDown(){
@@ -1915,7 +2103,53 @@ function ccSpot(i){
   var left=at==='left',inset=Math.min(22,r.width*.2);
   return {x:left?r.left+inset+ccW*.073:r.right-inset-ccW*.89,y:Math.min(rb+10,low),left:left,pose:'up',eyes:'up',say:left?'right':'left'};
 }
+/* In these windows he stays where he is and shows each thing with a pointer. */
+function ccPoint(i){
+  var t=ccTour();
+  while(i<t.length&&!ccAim(t[i]))i++;
+  ccRun++;ccStep=i;ccHush();ccFocus();
+  if(i>=t.length){ccEnd();return;}
+  ccGo(ccAt.x,ccEdge(1325),200);ccHands(true,false);ccLook('grip','down');
+  if(!t[i].list)ccAim(t[i]).scrollIntoView({block:'nearest',inline:'nearest',behavior:ccCalm()?'auto':'smooth'});
+  ccStretch(i);
+  ccAfter(ccCalm()?0:i?460:640,function(){ccFocus(ccAim(t[i]));ccTell(i,{say:'left'});});
+}
+/* What a step points at; in the list, the first row that can be seen whole. */
+function ccAim(t){
+  if(!t.list)return document.querySelector(t.q);
+  var top=ccEl(t.list).getBoundingClientRect().top-2;
+  return Array.prototype.filter.call(document.querySelectorAll('#'+t.list+' '+t.q),function(e){return (e.closest('.bitem')||e).getBoundingClientRect().top>=top;})[0];
+}
+/* The pointer: he takes it out, swings it down and it grows until it touches the
+   thing, which it follows when the list moves. a: where it points, l: how long. */
+function ccStretch(i){
+  var run=++ccArmRun,t=ccTour()[i],k=ccW/1080,from=ccArm||{a:-1.750,l:34},t0=performance.now(),el=ccEl('ccLong').children,to=from,ms=ccArm?440:620;
+  function set(n,d){el[n].setAttribute('d',d);}
+  function draw(){
+    if(run!==ccArmRun)return;
+    var m=ccEl('ccMan').getBoundingClientRect(),sx=m.left+648*k,sy=m.top+905*k,hx=sx+235*k,hy=ccVh+2; /* shoulder and hand */
+    var e=ccAim(t),r=e&&e.getBoundingClientRect(),now=performance.now()-t0,p=ccCalm()?1:Math.min(1,now/ms);
+    if(r){
+      var dx=r.left+r.width*t.x-hx,dy=r.top+(t.y<1?r.height*t.y:t.y)-hy;
+      to={a:Math.atan2(dy,dx),l:Math.hypot(dx,dy)-7};
+    }
+    var q=p<.5?2*p*p:1-2*(1-p)*(1-p),a=from.a+(to.a-from.a)*q,l=from.l+(to.l-from.l)*q*q;
+    ccArm={a:a,l:l};
+    if(p===1&&!ccCalm()&&now%1500<420)l-=Math.sin(now%1500/420*Math.PI*2-Math.PI/2)*3.500+3.500; /* two little taps, now and then */
+    var c=Math.cos(a),n=Math.sin(a),x=hx+c*l,y=hy+n*l,line='M'+(hx-c*9)+' '+(hy-n*9)+'L'+x+' '+y;
+    set(0,'M'+sx+' '+sy+'Q'+(sx+170*k)+' '+(sy-10*k)+' '+hx+' '+hy);el[0].style.strokeWidth=36*k;
+    set(1,line);set(2,line);
+    set(3,'M'+(hx-c*13)+' '+(hy-n*13)+'L'+(hx+c*15)+' '+(hy+n*15));
+    el[4].setAttribute('cx',x);el[4].setAttribute('cy',y);el[4].setAttribute('r',5);
+    el[5].setAttribute('transform','translate('+hx+' '+hy+') rotate('+(a*180/Math.PI-90)+') scale('+k*1.250+')');
+    ccEl('ccLong').classList.remove('hidden');
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+function ccFold(){ccArmRun++;ccArm=null;ccEl('ccLong').classList.add('hidden');}
 function ccShow(i){
+  if(ccSheet){ccPoint(i);return;}
   ccRun++;ccStep=i;ccHush();ccFocus();
   if(i>=ccTour().length){ccEnd();return;}
   var p=ccSpot(i),dx=p.x-ccAt.x,far=Math.hypot(dx,p.y-ccAt.y),ms=ccCalm()?0:Math.max(540,Math.min(1620,Math.round(far*6.500/270)*270));
@@ -1929,27 +2163,29 @@ function ccShow(i){
 }
 function ccTell(i,p){ccSay([[ccTour()[i].t,1],[ccTour()[i].m,0]],p.say,i<ccTour().length-1?'Siguiente':'Listo');}
 function ccEnd(){
-  ccLook('wave');
-  ccSay([['¡Eso es todo!',1],[view==='label'?'Y todo se guarda solo':'Aquí ando si me ocupás',0]],'top');
+  ccFold();ccLook('wave');
+  ccSay([['¡Eso es todo!',1],[ccSheet?{bodegaMod:'Ya podés buscar tu casa',pickMod:'Ahora elegí el circuito',circuitMod:'Ya sabés dónde va cada uno'}[ccSheet]:view==='label'?'Y todo se guarda solo':'Tocá mi botón si me ocupás',0]],ccSheet?'left':'top');
   ccAfter(2800,ccOut);
 }
 /* From inside, he jumps out over the lower edge. */
 function ccOut(){
   if(ccState!=='in'&&ccState!=='gag'){ccBye();return;}
+  if(ccSheet){ccRun++;ccState='peek';ccFold();ccFocus();ccDown();return;}
+  if(ccFrom||ccMute){ccIntoButton();return;}
   ccRun++;ccState='out';ccHush();ccFocus();ccLook('hang','up');
   ccGo(ccAt.x,ccVh+20,620,'',[{x:ccAt.x,y:ccAt.y-34,r:-4,o:.35,e:'cubic-bezier(.5,0,.9,.6)'}]);
   ccAfter(ccCalm()?0:620,ccGone);
 }
 /* Something else was opened: he does not get in the way. */
 function ccBye(){
-  if(!ccState){ccRun++;ccLoop();return;}
+  if(!ccState){ccRun++;ccLoop(view==='label'?ccQuiet:0);return;}
   if(ccState==='out')return;
-  ccRun++;ccState='out';ccHush();ccFocus();ccHands(false,false);
-  ccGo(ccAt.x,ccVh+20,260,'ease-in');
-  ccAfter(ccCalm()?0:260,ccGone);
+  ccRun++;ccState='out';ccHush();ccFocus();ccFold();ccHands(false,false);
+  ccGo(ccAt.x,ccVh+20,ccSheet?170:260,'ease-in');
+  ccAfter(ccCalm()?0:ccSheet?170:260,ccGone);
 }
-function ccGone(){ccClear();ccLoop();}
-function ccClear(){ccRun++;ccState='';ccHush();ccFocus();ccHands(false,false);ccEl('circui').classList.add('hidden');}
+function ccGone(){ccClear();ccRest=CC_REST+Math.random()*6000;ccLoop();}
+function ccClear(){ccRun++;ccState='';ccCalled=ccFrom=false;ccFold();ccEl('ccCall').classList.remove('cc-empty');ccHush();ccFocus();ccHands(false,false);ccEl('circui').classList.add('hidden');}
 function ccFocus(el){
   document.querySelectorAll('.cc-focus').forEach(function(e){e.classList.remove('cc-focus');});
   if(el)el.classList.add('cc-focus');
@@ -2006,23 +2242,27 @@ function ccSay(parts,side,next){
   var el=ccEl('ccSay'),x=ccAt.x,y=ccAt.y,E=8,V=innerWidth,IN=.8;
   var bodyL=x,bodyR=x+ccW*(ccLow?1.040:.81); /* without the raised arm, unless they share the row */
   el.getAnimations&&el.getAnimations().forEach(function(a){a.cancel();});
-  var room=side==='left'?bodyL-12-E:side==='right'?(ccLow&&!ccCard?ccEl('fabMain').getBoundingClientRect().left-10:V-E)-bodyR-12:V-2*E;
-  if(room<130){side='top';room=V-2*E;}
+  var call=ccEl('ccCall').getBoundingClientRect().top-6-ccVt;
+  function edge(){return y+ccH*.1>call?ccEl('fabMain').getBoundingClientRect().left-4:V-E;} /* on the right, for a cloud over his head */
+  var room=side==='left'?bodyL-12-E:side==='right'?(ccLow&&!ccCard?ccEl('fabMain').getBoundingClientRect().left-10:V-E)-bodyR-12:edge()-E;
+  if(room<130){side='top';room=edge()-E;}
   el.style.width=el.style.height='';
   el.innerHTML='<div>'+ccWrite(parts,Math.min(side==='top'?(parts[1][0].length>20?172:145):230,room*IN-8))+'</div>'+
     (next?'<button class="cc-next">'+ccWrite([[next,0]],200)+'</button>':'')+
     (next&&next!=='Listo'?'<button class="cc-x" aria-label="Cerrar la ayuda"></button>':'');
+  el.classList.toggle('cc-air',ccAside()&&ccTurn>1); /* what is under it can be touched */
   el.classList.remove('hidden');
   var w=Math.min(room,Math.ceil(el.offsetWidth/IN)+10),h=Math.ceil(el.offsetHeight/IN)+8,l,t,tip,cx=(bodyL+bodyR)/2;
   el.style.width=w+'px';el.style.height=h+'px';
   if(side==='top'){
     /* over a corner of his head, or above it when there is no place beside */
-    var over=cx+ccW*.1+w<=V-E;
-    l=over?cx+ccW*.1:Math.max(E,Math.min(cx-w*.3,V-E-w));t=Math.max(E,over?y-h+ccH*.1:y-h-8);
+    var over=cx+ccW*.1+w<=edge();
+    l=over?cx+ccW*.1:Math.max(E,Math.min(cx-w*.3,edge()-w));t=Math.max(E,over?y-h+ccH*.1:y-h-8);
     tip=over?[cx+ccW*.25-l,y+ccH*.27-t]:[cx+ccW*.16-l,y+ccH*.045-t];
   }else{
     l=side==='right'?bodyR+12:bodyL-12-w;
-    var fab=ccEl('fabMain').getBoundingClientRect(),low=Math.min(ccVh-(ccLow?3:E),l+w>fab.left-6?fab.top-10-ccVt:ccVh); /* the menu button stays free */
+    if(ccSheet)l=Math.max(E,Math.min(l,document.querySelector('#'+ccSheet+' .sheet-top .icon-btn').getBoundingClientRect().left+2-w));
+    var fab=ccEl('fabMain').getBoundingClientRect(),low=ccSheet?ccEl({bodegaMod:'bodegaSearch',pickMod:'pickSearch',circuitMod:'circuitScroll'}[ccSheet]).getBoundingClientRect().top-6:Math.min(ccVh-(ccLow?3:E),l+w>fab.left-6?call:ccVh); /* the menu button stays free */
     t=Math.max(ccLow?3:E,Math.min(Math.max(ccLow?0:y+4,y+ccH*.36-h/2),low-h));
     tip=[side==='right'?-13:w+13,Math.max(h*.2,Math.min(h*.8,y+ccH*.5-t))];
   }
@@ -2041,7 +2281,7 @@ function ccBalloon(w,h,tip){
   var tail='M'+side(1)+'Q'+mid(1)+' '+tip[0]+' '+tip[1]+'Q'+mid(-1)+' '+side(-1)+'Z';
   return '<svg class="cc-cloud" aria-hidden="true"><path class="o" d="'+oval+'"/><path class="o" d="'+tail+'"/><path class="f" d="'+oval+'"/><path class="f" d="'+tail+'"/></svg>';
 }
-/* Pulled down with the finger he lets go and stays away until the next screen. */
+/* Pulled down with the finger he lets go and stays away until his button is touched. */
 function ccPull(e){
   if(e.button||!(ccState==='peek'||ccState==='in'||ccState==='gag')||e.target.closest('button:not(.cc-man)'))return;
   ccDrag={id:e.pointerId,y:e.clientY,x:e.clientX,at:ccAt,t:Date.now(),d:0,on:false};
@@ -2053,10 +2293,10 @@ function ccPulling(e){
   if(!d.on){
     if(Math.abs(d.d)<8&&Math.abs(e.clientX-d.x)<8)return;
     d.on=true;d.state=ccState;
-    ccRun++;ccHush();ccFocus();
+    ccRun++;ccHush();ccFocus();ccFold();
     var m=new DOMMatrix(getComputedStyle(ccEl('ccMan')).transform);
     d.at={x:m.e,y:m.f}; /* he may have been on his way */
-    if(ccState==='peek'){ccHands(true,true);ccLook('grip','up');}else ccLook('hang','up');
+    if(ccState==='peek'||ccSheet){ccHands(true,true);ccLook('grip','up');}else ccLook('hang','up');
   }
   ccGo(d.at.x,d.at.y+(d.d>0?d.d:d.d*.15));
 }
@@ -2067,7 +2307,7 @@ function ccPulled(e){
   if(!d.on)return;
   ccSkip=true;setTimeout(function(){ccSkip=false;},60); /* the click that follows is not a touch */
   if(d.d>34||(d.d>14&&d.d/(Date.now()-d.t)>.35)){
-    ccMute=true;ccState='out';ccHands(false,false);
+    ccSetMute(true);ccState='out';ccHands(false,false);
     var ms=ccCalm()?0:Math.max(160,Math.min(420,(ccVh-ccAt.y)*1.100));
     ccGo(ccAt.x,ccVh+20,ms,'cubic-bezier(.4,0,.9,.6)');
     ccAfter(ms,ccGone);
@@ -2077,7 +2317,7 @@ function ccPulled(e){
   }else{
     var talk=ccTalk;
     ccGo(ccAt.x,ccEdge(talk?1325:1215),260,'cubic-bezier(.3,1.4,.5,1)');
-    ccAfter(260,function(){ccHands(true,false);ccLook('wave');if(talk)ccSay(talk,ccLow?'right':'top');ccAfter(CC_WAIT,ccDown);});
+    ccAfter(260,function(){ccHands(true,false);ccLook('wave');if(talk)ccSay(talk,ccSide());ccAfter(CC_WAIT,ccDown);});
   }
 }
 var ccSkip=false;
@@ -2087,16 +2327,18 @@ window.addEventListener('pointerup',ccPulled);
 window.addEventListener('pointercancel',ccPulled);
 ccEl('circui').addEventListener('mousedown',function(e){e.preventDefault();}); /* the keyboard stays as it is */
 ccEl('ccMan').addEventListener('click',ccTouch);
-ccEl('ccSay').addEventListener('click',function(e){if(e.target.closest('.cc-x')){ccMute=true;ccOut();}else ccTouch();});
+ccEl('ccSay').addEventListener('click',function(e){if(e.target.closest('.cc-x')){ccSetMute(true);ccOut();}else ccTouch();});
 function ccTouch(){
   if(ccSkip)return;
   if(ccState==='gag'){ /* touched while he is busy: he helps */
     ccTop();ccState='in';ccShow(0);
+  }else if(ccState==='peek'&&ccSheet){
+    if(ccEl('ccMan').className.indexOf('p-wave')>0||ccAt.y<ccVh){ccState='in';ccShow(0);}
   }else if(ccState==='peek'&&view==='form'){ /* touched here, he says the other thing */
     if(ccEl('ccMan').className.indexOf('p-wave')<0)return;
     ccRun++;ccTurn=ccTurn===1?2:1;
     ccGo(ccAt.x,ccEdge(1325),200);
-    ccSay(ccLines(ccScene())[ccTurn-1],ccLow?'right':'top');
+    ccSay(ccLines(ccScene())[ccTurn-1],ccSide());
     ccAfter(CC_WAIT,ccDown);
   }else if(ccState==='peek'){if(ccEl('ccMan').className.indexOf('p-wave')>0||ccAt.y<ccVh)ccClimb();}
   else if(ccState==='in'&&!ccEl('ccMan').classList.contains('cc-walk')){
@@ -2107,21 +2349,28 @@ function ccTouch(){
 function ccAgain(ms){
   if(ccState!=='in'||ccStep>=ccTour().length){if(ccState&&ccState!=='out')ccBye();return;}
   ccRun++;ccBox();ccSize();
+  if(ccSheet){ccGo(ccSillX(),ccEdge(1325),ms);ccEl('ccGrip').style.transform='translateX('+ccAt.x+'px)';ccShow(ccStep);return;}
   var p=ccSpot(ccStep);ccLeft=p.left;ccGo(p.x,p.y,ms);ccLook(p.pose,p.eyes);
   ccFocus(document.querySelector(ccTour()[ccStep].q));ccTell(ccStep,p);
 }
 function ccResized(){
-  if(ccState&&ccState!=='out')ccAgain();else if(!ccState){ccRun++;ccLoop();}
+  if(ccSheet&&ccState&&Math.abs(document.querySelector('#'+ccSheet+' .mbox').getBoundingClientRect().top-ccVh)<2)return; /* the keyboard does not move the window */
+  if(view==='form'&&ccState==='peek'&&!ccSheet){ccFollow();return;}
+  if(ccAside()&&innerWidth===ccWide){ /* the bars of the browser or the keyboard: he goes along with the edge */
+    var v=window.visualViewport;
+    ccVt=(v&&v.scale<=1.05?v.offsetTop+v.height:innerHeight)-ccVh;ccEl('circui').style.top=ccVt+'px';
+    return;
+  }
+  if(ccState&&ccState!=='out')ccAgain();else if(!ccState){ccRun++;ccLoop(view==='label'?ccQuiet:0);}
 }
 window.addEventListener('resize',ccResized);
 if(window.visualViewport)visualViewport.addEventListener('resize',ccResized);
 window.addEventListener('scroll',function(){
   if(Date.now()<ccStill)return;
-  if(ccState==='in')ccAgain();else if(view==='label')ccBusy();else if(ccState==='peek'&&ccCard)ccBye();
+  if(ccState==='in')ccAgain();else if(ccState==='peek'&&ccCard&&!ccSheet)ccFollow();
 },{passive:true});
-/* Someone is working on the label: he steps aside and the wait starts again. */
-function ccBusy(){if(view==='label'&&(!ccState||ccState==='peek'||ccState==='gag'))ccBye();}
-document.addEventListener('pointerdown',function(e){if(!e.target.closest||!e.target.closest('.circui'))ccBusy();},true);
+/* On the label, not being asked for help: nobody has to stop for him. */
+function ccAside(){return view==='label'&&!ccSheet&&(ccState==='peek'||ccState==='gag');}
 if(window.visualViewport)visualViewport.addEventListener('scroll',function(){if(ccState&&Math.abs(visualViewport.offsetTop-ccVt)>20)ccResized();});
 /* ── Autosave ───────────────────────────────────────────────── */
 function markDirtyAndSave(){
@@ -2302,7 +2551,7 @@ function renderBodega(){
 function loadLabel(id){
   saveIfDirty();
   var l=labels.find(function(x){return x.id===id;});
-  if(l){ccMute=false;ccWas='';loadData(l);closeMod('bodegaMod',0);}
+  if(l){ccBack=null;ccTurns={};ccBye();ccWas='';loadData(l);closeMod('bodegaMod',0);}
 }
 /* Deleting needs the admin password. The script on the server checks it; the
    password is never stored here. checkAdmin goes first because a script without
@@ -2487,7 +2736,7 @@ function renderCircuitList(fresh){
     opts.forEach(function(o,i){if(circKind(o)===k.id)items.push({o:o,i:i});});
     if(!items.length)return;
     items.sort(function(a,b){return a.o.localeCompare(b.o,'es',{numeric:true});});
-    var g=document.createElement('details');g.className='cgroup ccard';g.open=!!circOpen[k.id];
+    var g=document.createElement('details');g.className='cgroup ccard';g.dataset.kind=k.id;g.open=!!circOpen[k.id];
     g.style.animationDelay=(140+n*70)+'ms';
     g.innerHTML='<summary>'+circTile(k.id)+'<span><b>'+k.name+'</b><small>'+items.length+(items.length===1?' circuito':' circuitos')+'</small></span><svg class="cchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>';
     g.addEventListener('toggle',function(){circOpen[k.id]=g.open;});
