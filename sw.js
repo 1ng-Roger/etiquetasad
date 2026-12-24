@@ -1,7 +1,7 @@
 /* Lets the installed app open without a connection. The page always comes from
    the network when there is one, so a new version shows on the next opening.
    Database calls go to another origin and never pass through this cache. */
-var PREFIX = 'etiquetas-ad-', CACHE = PREFIX + 'v1';
+var PREFIX = 'etiquetas-ad-', CACHE = PREFIX + 'v2';
 var FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 var URLS = FILES.map(function (f) { return new URL(f, self.location).href; });
 

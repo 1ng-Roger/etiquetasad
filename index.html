@@ -22,6 +22,7 @@ html.dark{color-scheme:dark;--g1:#262d14;--g2:#3b4520;--g3:#66781f;--bg:#12150a;
 .app{padding:16px;max-width:900px;margin:0 auto;padding-bottom:90px}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;background:var(--surface);border-radius:12px;padding:12px 16px;border:1px solid var(--g2)}
 .topbar h2{font-size:15px;font-weight:600;color:var(--ink);flex:1}
+.topbar-logo{border-radius:8px;flex:none}
 .topbar-right{display:flex;align-items:center;gap:8px}
 .topbar-size{font-size:12px;color:var(--ink);font-weight:600;background:var(--g1);padding:3px 10px;border-radius:20px}
 .sync-dot{width:9px;height:9px;border-radius:50%;background:#ccc;flex-shrink:0;cursor:default;transition:background .3s}
@@ -216,7 +217,7 @@ html.dark .sp-pencil{fill:#262d14;stroke:#cae064}
 
 <div class="app">
   <div class="topbar">
-    <span style="font-size:18px">&#9889;</span>
+    <img class="topbar-logo" src="icon-192.png" alt="" width="32" height="32">
     <h2>Etiquetas AD</h2>
     <div class="topbar-right">
       <span class="sync-dot" id="syncDot" title="Estado de sincronización"></span>
