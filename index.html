@@ -883,6 +883,7 @@ function circMsg(m){
   var e=document.getElementById('circErr');e.textContent=m;
   if(m)e.scrollIntoView({block:'center',behavior:'smooth'});
 }
+function uniq(list){return list.filter(function(o,i){return list.indexOf(o)===i;});}
 function canEditCircuits(){
   circMsg(circuitsLoaded?'':'Sin conexión: la lista no se puede cambiar ahora.');
   return circuitsLoaded;
@@ -897,12 +898,12 @@ function cloudLoad(){
     apiGet({action:'getCircuits'})
   ]).then(function(res){
     if(res[0].ok){reconcilePending(res[0].data||[]);labels=withPending(res[0].data||[]);updateDupWarn();}
-    if(res[1].ok){opts=res[1].data||DEFAULT_OPTS;circuitsLoaded=true;lsSet('circuits:'+SCRIPT_URL,JSON.stringify(opts));}
+    if(res[1].ok){opts=uniq(res[1].data||DEFAULT_OPTS);circuitsLoaded=true;lsSet('circuits:'+SCRIPT_URL,JSON.stringify(opts));}
     dot('ok');
     flushPending();
   }).catch(function(){
     dot('err');
-    try{if(!opts.length)opts=JSON.parse(lsGet('circuits:'+SCRIPT_URL)||'[]')||[];}catch(e){}
+    try{if(!opts.length)opts=uniq(JSON.parse(lsGet('circuits:'+SCRIPT_URL)||'[]')||[]);}catch(e){}
   }).then(function(){return condosReady;}).then(hideSplash);
 }
 
@@ -986,11 +987,22 @@ function flushPending(){
   return flushing;
 }
 
+/* The sheet writes the list row by row, so two saves at once end up mixed and
+   repeated. One goes at a time; what changed meanwhile goes in the next one. */
+var circSaving=false,circNext=null;
 function cloudSaveCircuits(){
+  circNext={url:SCRIPT_URL,list:uniq(opts)};
+  if(!circSaving)sendCircuits();
+}
+function sendCircuits(){
+  var job=circNext;circNext=null;
+  if(!job||job.url!==SCRIPT_URL)return;
+  circSaving=true;
   dot('busy');
-  apiPost({action:'saveCircuits',circuits:opts})
+  apiPost({action:'saveCircuits',circuits:job.list})
   .then(function(r){dot(r.ok?'ok':'err');})
-  .catch(function(){dot('err');});
+  .catch(function(){dot('err');})
+  .then(function(){circSaving=false;sendCircuits();});
 }
 
 /* ── Settings password ──────────────────────────────────────── */
@@ -2962,7 +2974,7 @@ function addCircuit(){
   var v=document.getElementById('newCInput').value.trim();
   if(!v)return;
   if(!canEditCircuits())return;
-  if(opts.includes(v)){circMsg('Ese circuito ya está en la lista.');return;}
+  if(opts.some(function(o){return plain(o).trim()===plain(v);})){circMsg('Ese circuito ya está en la lista.');return;}
   opts.push(v);
   document.querySelector('#circuitMod .mbox').classList.remove('landed'); /* the groups do not enter again */
   circOpen[circKind(v)]=true;
